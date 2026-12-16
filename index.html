@@ -110,6 +110,16 @@
     font-family:'Baloo 2', sans-serif;font-size:14px;
   }
 
+  .name-label{display:block;text-align:left;font-weight:700;font-size:14px;margin:18px 0 6px;}
+  .name-input{
+    width:100%;font:inherit;font-size:17px;
+    padding:13px 16px;border-radius:14px;
+    border:1.5px solid var(--line);background:#fdfbf7;color:var(--ink);
+    margin-bottom:14px;
+  }
+  .name-input:focus{outline:none;border-color:var(--whats);box-shadow:0 0 0 3px rgba(31,164,99,0.18);}
+  .name-input.erro{border-color:var(--pop);box-shadow:0 0 0 3px rgba(232,83,47,0.18);}
+
   .site-footer{
     text-align:center;font-size:13px;color:rgba(38,34,28,0.6);
     margin:28px 0 0;
@@ -123,41 +133,58 @@
 
   <div class="card">
     <div class="preview">
-      <img src="images/042.gif" alt="Prévia animada da figurinha">
+      <img src="images/042.gif" alt="Prévia animada da figurinha de Natal com nome">
     </div>
 
     <div class="includes">
       <span class="chip">✔ Figurinha animada</span>
+      <span class="chip">✔ Com o seu nome</span>
     </div>
 
-    <div class="price"><small>R$</small>7,13</div>
-    <p class="price-note">Pagamento único · receba direto no WhatsApp</p>
+    <div class="price">Grátis</div>
+    <p class="price-note">Envie o nome e receba direto no WhatsApp</p>
+
+    <label class="name-label" for="nome">Nome que vai na figurinha</label>
+    <input class="name-input" id="nome" type="text" maxlength="40" placeholder="Ex.: Maria" autocomplete="off">
 
     <a class="buy" id="buyBtn" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
-      Comprar pelo WhatsApp
+      Pedir pelo WhatsApp
     </a>
   </div>
 
   <ul class="steps">
-    <li><b class="n">1</b><span>Toque em <b>Comprar pelo WhatsApp</b>.</span></li>
-    <li><b class="n">2</b><span>Envie a mensagem e faça o pagamento de R$&nbsp;7,13.</span></li>
-    <li><b class="n">3</b><span>Receba a figurinha direto no seu WhatsApp.</span></li>
+    <li><b class="n">1</b><span>Digite o <b>nome</b> que vai na figurinha.</span></li>
+    <li><b class="n">2</b><span>Toque em <b>Pedir pelo WhatsApp</b> e envie a mensagem.</span></li>
+    <li><b class="n">3</b><span>Receba a figurinha com o nome, de graça, no seu WhatsApp.</span></li>
   </ul>
 
   <p class="site-footer">CNPJ: 23.599.519/0001-33</p>
 </div>
 
 <script>
-/* TROQUE AQUI se precisar: número do WhatsApp e preço */
+/* TROQUE AQUI se precisar: número do WhatsApp */
 const WHATSAPP_NUMBER = "557791701194";
-const PRICE = "7,13";
-const MSG = `Olá! Quero comprar a figurinha por R$ ${PRICE}.`;
 
 const btn = document.getElementById("buyBtn");
-btn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(MSG)}`;
-btn.addEventListener("click", () => {
-  if (window.gtag) gtag('event', 'clique_comprar', { value: 7.13, currency: 'BRL' });
+const nome = document.getElementById("nome");
+
+function link(){
+  const n = nome.value.trim();
+  const msg = `Olá! Quero a figurinha de Natal grátis com o nome: ${n}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+btn.href = link();
+nome.addEventListener("input", () => { nome.classList.remove("erro"); btn.href = link(); });
+btn.addEventListener("click", (e) => {
+  if (!nome.value.trim()) {
+    e.preventDefault();
+    nome.classList.add("erro");
+    nome.focus();
+    return;
+  }
+  btn.href = link();
+  if (window.gtag) gtag('event', 'clique_pedir', { value: 0, currency: 'BRL' });
 });
 </script>
 </body>
