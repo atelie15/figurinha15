@@ -75,6 +75,11 @@
   .opt:has(input:checked){border-color:var(--whats);box-shadow:0 0 0 3px rgba(31,164,99,0.18);}
   .opt:has(input:checked) .ok{display:flex;}
   .opt:has(input:checked) .tag{color:#157a48;}
+  @media (max-width:600px){
+    .options{justify-items:center;gap:12px;}
+    .opt{width:68%;}
+    .opt .ok{top:10px;right:10px;width:28px;height:28px;font-size:16px;}
+  }
   .opt:has(input:focus-visible){outline:2px solid var(--whats);outline-offset:2px;}
 
   .includes{
