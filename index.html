@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Figurinhas grátis para WhatsApp</title>
-<meta name="description" content="Escolha sua figurinha animada grátis e receba direto no WhatsApp.">
+<title>Figurinhas para WhatsApp: gratuitas e pagas</title>
+<meta name="description" content="Figurinhas animadas para WhatsApp: escolha 1 gratuita e compre as pagas. Receba direto no WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -86,8 +86,18 @@
   .card:not(:has(.opt)) .empty{display:block;}
   .card:not(:has(.opt)) .pick-label{display:none;}
   .pick-hint{display:block;font-family:'DM Sans',sans-serif;font-weight:500;font-size:14px;color:#9a5b0b;margin-top:2px;}
+  .jump{display:flex;gap:10px;justify-content:center;margin:0 0 18px;}
+  .jump a{flex:1;max-width:200px;text-decoration:none;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;padding:10px 12px;border-radius:14px;}
+  .j-free{background:rgba(31,164,99,0.12);color:#157a48;border:2px solid rgba(31,164,99,0.35);}
+  .j-paid{background:rgba(232,163,61,0.15);color:#9a5b0b;border:2px solid rgba(232,163,61,0.5);}
+  #gratis,#pagas{scroll-margin-top:14px;}
+  .sec-title{text-transform:uppercase;letter-spacing:.02em;}
+  .free-card{border-color:rgba(31,164,99,0.35);background:linear-gradient(180deg,#eefaf3,#fff 140px);}
+  .free-card .sec-title{color:#157a48;}
+  .paid-card .sec-title{color:#9a5b0b;}
+  .sec-sub b.free-tag{color:#157a48;}
   .paid-card{margin-top:26px;border-color:rgba(232,163,61,0.55);background:linear-gradient(180deg,#fff8ea,#fff 140px);}
-  .sec-title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;margin:4px 0 2px;}
+  .sec-title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(22px,6vw,28px);line-height:1.1;margin:4px 0 4px;}
   .sec-sub{font-size:14.5px;color:rgba(32,28,22,0.7);margin:0 0 12px;}
   .sec-sub b{color:#9a5b0b;}
   .opt.paid{border-color:rgba(232,163,61,0.45);}
@@ -101,15 +111,22 @@
 
 <div class="wrap">
   <div class="eyebrow">Para WhatsApp</div>
-  <h1>Figurinhas <span>grátis</span></h1>
-  <p class="sub">Escolha a sua e receba direto no WhatsApp, sem pagar nada.</p>
+  <h1>Figurinhas <span>para WhatsApp</span></h1>
+  <p class="sub">Escolha 1 gratuita e, se quiser, leve também as pagas. Tudo direto no WhatsApp.</p>
   <div class="includes">
-    <span class="chip">✔ 100% grátis</span>
+    <span class="chip">✔ 1 grátis por número</span>
     <span class="chip">✔ Animadas</span>
     <span class="chip">✔ Direto no WhatsApp</span>
   </div>
 
-  <div class="card">
+  <nav class="jump">
+    <a href="#gratis" class="j-free">🎁 Gratuitas</a>
+    <a href="#pagas" class="j-paid">💎 Pagas</a>
+  </nav>
+
+  <div class="card free-card" id="gratis">
+    <h2 class="sec-title">🎁 Figurinhas gratuitas</h2>
+    <p class="sec-sub"><b class="free-tag">Grátis</b> · escolha 1 figurinha por número de WhatsApp</p>
     <span class="pick-label">👇 Toque na figurinha que você quer</span>
     <div class="options" role="radiogroup" aria-label="Figurinhas">
       <!-- Para adicionar uma figurinha, copie a linha abaixo para fora deste comentário e troque 001 pelo número e pelo nome do arquivo:
@@ -140,7 +157,7 @@
   <div class="card paid-card" id="pagas">
     <h2 class="sec-title">💎 Figurinhas pagas</h2>
     <p class="sec-sub"><b class="paid-price">R$ 5,13</b> cada · o pagamento é combinado no WhatsApp</p>
-    <span class="pick-label">👇 Toque nas figurinhas que você quer comprar<small class="pick-hint">Pode escolher mais de uma, e ainda levar 1 grátis lá de cima</small></span>
+    <span class="pick-label">👇 Toque nas figurinhas que você quer comprar<small class="pick-hint">Pode escolher mais de uma, e ainda levar 1 das gratuitas</small></span>
     <div class="options" role="group" aria-label="Figurinhas pagas">
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
       <label class="opt paid"><input type="checkbox" name="paga" value="201" data-paid="1"><img src="images/201.webp" alt="Figurinha 201" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 201</span></label>
