@@ -126,6 +126,16 @@
   .pix-copy{width:100%;margin:8px 0 6px;border:0;cursor:pointer;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;padding:12px;border-radius:100px;color:#fff;background:linear-gradient(135deg,#E8A33D,#b86f12);border-bottom:4px solid #7a4a0c;}
   .pix-who{font-size:13px;line-height:1.45;color:rgba(32,28,22,0.7);margin:4px 0 0;}
   .wa-go{background:linear-gradient(135deg,var(--whats),#178250) !important;border-bottom:4px solid #0f5e38 !important;animation:none;}
+  .promo{position:relative;margin:0 0 22px;padding:22px 14px 14px;border-radius:24px;background:linear-gradient(135deg,#c62828,#8e1414);color:#fff;
+    box-shadow:0 18px 36px -20px rgba(142,20,20,0.8);border:3px dashed rgba(255,255,255,0.55);}
+  .promo-flag{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;background:var(--gold);color:#4a2a00;
+    font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;letter-spacing:.04em;padding:5px 16px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25);}
+  .promo-in{display:flex;align-items:center;gap:12px;text-align:left;}
+  .promo-in img{flex:none;width:118px;height:118px;border-radius:18px;background:#fff;padding:4px;box-shadow:0 6px 14px rgba(0,0,0,.25);}
+  .promo-in p{margin:0;font-size:16.5px;line-height:1.35;}
+  .promo-in b{color:#ffe08a;}
+  .promo-hi{display:block;margin-top:6px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.1;color:#fff;}
+  .brinde-ok{display:block;margin-top:2px;color:#c62828;font-weight:700;}
   .site-footer{text-align:center;font-size:13px;color:rgba(38,34,28,0.6);margin:28px 0 0;}
 </style>
 </head>
@@ -135,6 +145,14 @@
   <div class="eyebrow">Para WhatsApp</div>
   <h1>Figurinhas <span>para o WhatsApp</span></h1>
   <p class="sub">Escolha a sua e receba <b>grátis</b> direto no WhatsApp.</p>
+  <div class="promo" role="note">
+    <span class="promo-flag">🎁 BRINDE DE NATAL</span>
+    <div class="promo-in">
+      <img src="images/brinde-papai-noel.webp" width="240" height="240" alt="Figurinha animada de brinde: personagem com gorro de Papai Noel, terno azul e faixa verde e amarela">
+      <p>Escolha suas <b>2 figurinhas grátis</b>, envie o pedido para o nosso <b>Zap</b> e <span class="promo-hi">ganhe esta figurinha de brinde!</span></p>
+    </div>
+  </div>
+
   <div class="card free-card" id="gratis">
     <h2 class="sec-title">🎁 Figurinhas gratuitas do dia</h2>
     <p class="sec-sub"><b class="free-tag">Grátis</b> · até 2 figurinhas por número de WhatsApp</p>
@@ -197,7 +215,7 @@ function link(){
   const es = escolhidas();
   let msg = "Olá!";
   if (es.length === 1) msg = `Olá! Quero a figurinha grátis nº ${es[0].value}.`;
-  if (es.length === 2) msg = `Olá! Quero as figurinhas grátis nº ${es[0].value} e nº ${es[1].value}.`;
+  if (es.length === 2) msg = `Olá! Quero as figurinhas grátis nº ${es[0].value} e nº ${es[1].value}, e a figurinha de brinde do Papai Noel!`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
 function atualizar(){
@@ -205,7 +223,7 @@ function atualizar(){
   if (!es.length) { sheet.hidden = true; return; }
   $("selImg").src = es[es.length - 1].closest(".opt").querySelector("img").src;
   $("selName").textContent = es.length === 1 ? "Figurinha nº " + es[0].value : "Figurinhas nº " + es[0].value + " e nº " + es[1].value;
-  $("selHint").textContent = es.length === 1 ? "Toque em outra para levar 2" : "Tocar em outra troca a primeira";
+  $("selHint").innerHTML = es.length === 1 ? "Escolha mais 1 e ganhe o brinde 🎁" : 'Tocar em outra troca a primeira<span class="brinde-ok">🎁 + figurinha de brinde!</span>';
   btn.href = link();
   sheet.hidden = false;
 }
