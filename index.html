@@ -145,14 +145,6 @@
   <div class="eyebrow">Para WhatsApp</div>
   <h1>Figurinhas <span>para o WhatsApp</span></h1>
   <p class="sub">Escolha a sua e receba <b>grátis</b> direto no WhatsApp.</p>
-  <div class="promo" role="note">
-    <span class="promo-flag">🎁 BRINDE DE NATAL</span>
-    <div class="promo-in">
-      <img src="images/brinde-papai-noel.webp" width="240" height="240" alt="Figurinha animada de brinde: personagem com gorro de Papai Noel, terno azul e faixa verde e amarela">
-      <p>Escolha suas <b>2 figurinhas grátis</b>, envie o pedido para o nosso <b>Zap</b> e <span class="promo-hi">ganhe esta figurinha de brinde!</span></p>
-    </div>
-  </div>
-
   <div class="card free-card" id="gratis">
     <h2 class="sec-title">🎁 Figurinhas gratuitas do dia</h2>
     <p class="sec-sub"><b class="free-tag">Grátis</b> · até 2 figurinhas por número de WhatsApp</p>
@@ -178,6 +170,7 @@
       <label class="opt"><input type="checkbox" name="fig" value="096"><img src="images/096.webp" alt="Figurinha da Sagrada Família em desenho animado: José, Maria e o Menino Jesus sorrindo" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 096</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="097"><img src="images/097.webp" alt="Figurinha: Natal é esperança que renasce" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 097</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="102"><img src="images/102.webp" alt="Figurinha em desenho de um senhor de batina branca com um coração vermelho acima da cabeça" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 102</span></label>
+      <label class="opt"><input type="checkbox" name="fig" value="103"><img src="images/103.webp" alt="Figurinha em desenho de um personagem com gorro de Papai Noel, terno azul e faixa verde e amarela" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 103</span></label>
     </div>
     <p class="empty">✨ Novas figurinhas em breve!</p>
   </div>
@@ -215,7 +208,7 @@ function link(){
   const es = escolhidas();
   let msg = "Olá!";
   if (es.length === 1) msg = `Olá! Quero a figurinha grátis nº ${es[0].value}.`;
-  if (es.length === 2) msg = `Olá! Quero as figurinhas grátis nº ${es[0].value} e nº ${es[1].value}, e a figurinha de brinde do Papai Noel!`;
+  if (es.length === 2) msg = `Olá! Quero as figurinhas grátis nº ${es[0].value} e nº ${es[1].value}.`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
 function atualizar(){
@@ -223,7 +216,7 @@ function atualizar(){
   if (!es.length) { sheet.hidden = true; return; }
   $("selImg").src = es[es.length - 1].closest(".opt").querySelector("img").src;
   $("selName").textContent = es.length === 1 ? "Figurinha nº " + es[0].value : "Figurinhas nº " + es[0].value + " e nº " + es[1].value;
-  $("selHint").innerHTML = es.length === 1 ? "Escolha mais 1 e ganhe o brinde 🎁" : 'Tocar em outra troca a primeira<span class="brinde-ok">🎁 + figurinha de brinde!</span>';
+  $("selHint").textContent = es.length === 1 ? "Toque em outra para levar 2" : "Tocar em outra troca a primeira";
   btn.href = link();
   sheet.hidden = false;
 }
