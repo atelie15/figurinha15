@@ -66,6 +66,9 @@
     box-shadow:0 12px 24px -12px rgba(31,164,99,0.8);transition:transform .15s ease;}
   .buy:hover{transform:translateY(-2px);}
   .buy svg{width:22px;height:22px;fill:currentColor;}
+  .empty{display:none;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:18px;color:rgba(32,28,22,0.55);margin:18px 0 10px;}
+  .card:not(:has(.opt)) .empty{display:block;}
+  .card:not(:has(.opt)) .pick-label{display:none;}
   .site-footer{text-align:center;font-size:13px;color:rgba(38,34,28,0.6);margin:28px 0 0;}
 </style>
 </head>
@@ -84,47 +87,11 @@
   <div class="card">
     <span class="pick-label">👇 Toque na figurinha que você quer</span>
     <div class="options" role="radiogroup" aria-label="Figurinhas">
+      <!-- Para adicionar uma figurinha, copie a linha abaixo para fora deste comentário e troque 001 pelo número e pelo nome do arquivo:
       <label class="opt"><input type="radio" name="fig" value="001"><img src="images/001.png" alt="Figurinha 001" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 001</span></label>
-      <label class="opt"><input type="radio" name="fig" value="002"><img src="images/002.gif" alt="Figurinha 002" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 002</span></label>
-      <label class="opt"><input type="radio" name="fig" value="003"><img src="images/003.png" alt="Figurinha 003" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 003</span></label>
-      <label class="opt"><input type="radio" name="fig" value="004"><img src="images/004.gif" alt="Figurinha 004" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 004</span></label>
-      <label class="opt"><input type="radio" name="fig" value="005"><img src="images/005.gif" alt="Figurinha 005" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 005</span></label>
-      <label class="opt"><input type="radio" name="fig" value="006"><img src="images/006.gif" alt="Figurinha 006" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 006</span></label>
-      <label class="opt"><input type="radio" name="fig" value="007"><img src="images/007.gif" alt="Figurinha 007" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 007</span></label>
-      <label class="opt"><input type="radio" name="fig" value="008"><img src="images/008.gif" alt="Figurinha 008" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 008</span></label>
-      <label class="opt"><input type="radio" name="fig" value="009"><img src="images/009.png" alt="Figurinha 009" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 009</span></label>
-      <label class="opt"><input type="radio" name="fig" value="010"><img src="images/010.gif" alt="Figurinha 010" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 010</span></label>
-      <label class="opt"><input type="radio" name="fig" value="011"><img src="images/011.gif" alt="Figurinha 011" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 011</span></label>
-      <label class="opt"><input type="radio" name="fig" value="012"><img src="images/012.gif" alt="Figurinha 012" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 012</span></label>
-      <label class="opt"><input type="radio" name="fig" value="013"><img src="images/013.png" alt="Figurinha 013" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 013</span></label>
-      <label class="opt"><input type="radio" name="fig" value="014"><img src="images/014.gif" alt="Figurinha 014" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 014</span></label>
-      <label class="opt"><input type="radio" name="fig" value="015"><img src="images/015.gif" alt="Figurinha 015" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 015</span></label>
-      <label class="opt"><input type="radio" name="fig" value="016"><img src="images/016.gif" alt="Figurinha 016" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 016</span></label>
-      <label class="opt"><input type="radio" name="fig" value="017"><img src="images/017.png" alt="Figurinha 017" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 017</span></label>
-      <label class="opt"><input type="radio" name="fig" value="018"><img src="images/018.png" alt="Figurinha 018" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 018</span></label>
-      <label class="opt"><input type="radio" name="fig" value="019"><img src="images/019.png" alt="Figurinha 019" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 019</span></label>
-      <label class="opt"><input type="radio" name="fig" value="020"><img src="images/020.gif" alt="Figurinha 020" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 020</span></label>
-      <label class="opt"><input type="radio" name="fig" value="021"><img src="images/021.gif" alt="Figurinha 021" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 021</span></label>
-      <label class="opt"><input type="radio" name="fig" value="026"><img src="images/026.gif" alt="Figurinha 026" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 026</span></label>
-      <label class="opt"><input type="radio" name="fig" value="027"><img src="images/027.gif" alt="Figurinha 027" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 027</span></label>
-      <label class="opt"><input type="radio" name="fig" value="028"><img src="images/028.gif" alt="Figurinha 028" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 028</span></label>
-      <label class="opt"><input type="radio" name="fig" value="029"><img src="images/029.gif" alt="Figurinha 029" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 029</span></label>
-      <label class="opt"><input type="radio" name="fig" value="030"><img src="images/030.png" alt="Figurinha 030" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 030</span></label>
-      <label class="opt"><input type="radio" name="fig" value="031"><img src="images/031.gif" alt="Figurinha 031" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 031</span></label>
-      <label class="opt"><input type="radio" name="fig" value="032"><img src="images/032.gif" alt="Figurinha 032" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 032</span></label>
-      <label class="opt"><input type="radio" name="fig" value="033"><img src="images/033.gif" alt="Figurinha 033" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 033</span></label>
-      <label class="opt"><input type="radio" name="fig" value="034"><img src="images/034.gif" alt="Figurinha 034" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 034</span></label>
-      <label class="opt"><input type="radio" name="fig" value="035"><img src="images/035.gif" alt="Figurinha 035" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 035</span></label>
-      <label class="opt"><input type="radio" name="fig" value="036"><img src="images/036.png" alt="Figurinha 036" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 036</span></label>
-      <label class="opt"><input type="radio" name="fig" value="037"><img src="images/037.gif" alt="Figurinha 037" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 037</span></label>
-      <label class="opt"><input type="radio" name="fig" value="038"><img src="images/038.gif" alt="Figurinha 038" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 038</span></label>
-      <label class="opt"><input type="radio" name="fig" value="039-2"><img src="images/039%20%282%29.gif" alt="Figurinha 039-2" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 039-2</span></label>
-      <label class="opt"><input type="radio" name="fig" value="039"><img src="images/039.gif" alt="Figurinha 039" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 039</span></label>
-      <label class="opt"><input type="radio" name="fig" value="040"><img src="images/040.gif" alt="Figurinha 040" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 040</span></label>
-      <label class="opt"><input type="radio" name="fig" value="041"><img src="images/041.gif" alt="Figurinha 041" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 041</span></label>
-      <label class="opt"><input type="radio" name="fig" value="042"><img src="images/042.gif" alt="Figurinha 042" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 042</span></label>
-      <label class="opt"><input type="radio" name="fig" value="044"><img src="images/044.gif" alt="Figurinha 044" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 044</span></label>
+      -->
     </div>
+    <p class="empty" id="empty">✨ Novas figurinhas em breve!</p>
   </div>
 
   <p class="site-footer">CNPJ: 23.599.519/0001-33</p>
