@@ -238,7 +238,7 @@
 /* TROQUE AQUI se precisar: número do WhatsApp */
 const WHATSAPP_NUMBER = "5577991043554";
 /* Link do app da planilha (Google Apps Script). Deixe vazio para não guardar nada. */
-const PLANILHA_URL = "";
+const PLANILHA_URL = "https://script.google.com/macros/s/AKfycbxfEUJLbjPZrQM-bkWZgMJ8sOZQDGoQQp2Y00ipZqap6fajTniKV0H0pMRUqPkTuKC-Zg/exec";
 (function(){ const n = WHATSAPP_NUMBER.replace(/^55/,""); document.querySelectorAll(".wa-num").forEach(el => el.textContent = "(" + n.slice(0,2) + ") " + n.slice(2,n.length-4) + "-" + n.slice(-4)); })();
 
 const $ = id => document.getElementById(id);
