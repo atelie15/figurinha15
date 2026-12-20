@@ -209,7 +209,6 @@
     <label class="intro-q" for="nomeIn">Qual é o seu nome?</label>
     <input class="intro-in" id="nomeIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Digite seu nome" required>
     <button type="submit" class="intro-ok">Continuar</button>
-    <button type="button" class="intro-skip" id="introSkip">Agora não</button>
   </form>
 </div>
 
@@ -251,7 +250,6 @@ let nomePessoa = "";
     $("hello").hidden = false;
     fechar();
   });
-  $("introSkip").addEventListener("click", fechar);
   setTimeout(() => $("nomeIn").focus(), 60);
 })();
 const sheet = $("sheet"), btn = $("buyBtn");
