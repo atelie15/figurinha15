@@ -181,18 +181,16 @@
   <form class="name-card" id="introForm">
     <div class="intro-ico" id="saudIco">👋</div>
     <h2 id="saud">Olá!</h2>
-    <label class="intro-q" for="nomeIn">Qual é o seu nome?</label>
-    <input class="intro-in" id="nomeIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Digite seu nome" required>
     <label class="intro-q" for="telIn">Em qual WhatsApp quer receber a figurinha?</label>
     <input class="intro-in" id="telIn" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="(77) 99999-9999" required>
     <p class="tel-erro" id="telErro" hidden>Digite o número com DDD, ex.: (77) 99999-9999</p>
     <button type="submit" class="intro-ok">Continuar</button>
-    <p class="privacy">🔒 Usamos seu nome e número só para te enviar a figurinha.</p>
+    <p class="privacy">🔒 Usamos seu número só para te enviar a figurinha.</p>
   </form>
   <p class="hello" id="hello" hidden></p>
 
   <div class="card free-card is-locked" id="gratis">
-    <p class="lock-msg" id="lockMsg">🔒 Preencha seu nome e WhatsApp acima para escolher sua figurinha</p>
+    <p class="lock-msg" id="lockMsg">🔒 Preencha seu WhatsApp acima para escolher sua figurinha</p>
     <span class="pick-label">👇 Toque na figurinha que você quer<small class="pick-hint">Escolha apenas uma figurinha.</small></span>
     <div class="options" role="group" aria-label="Figurinhas gratuitas">
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
@@ -250,6 +248,7 @@ const PLANILHA_URL = "https://script.google.com/macros/s/AKfycbxfEUJLbjPZrQM-bkW
 const $ = id => document.getElementById(id);
 let nomePessoa = "";
 let telPessoa = "";
+let liberado = false;
 function registrar(etapa, figurinha){
   if (!PLANILHA_URL) return;
   const dados = JSON.stringify({ nome: nomePessoa, telefone: telPessoa, figurinha: figurinha || "", etapa: etapa });
@@ -275,7 +274,6 @@ function atualizar(){
   $("figNum").textContent = "nº " + es[0].value;
   $("pickImg").src = es[0].closest(".opt").querySelector("img").src;
   $("pickImg").alt = "Figurinha nº " + es[0].value;
-  $("quemPergunta").textContent = nomePessoa ? nomePessoa.split(" ")[0] + ", quer" : "Quer";
   btn.href = link();
   sheet.hidden = false;
 }
@@ -302,7 +300,7 @@ $("telIn").addEventListener("input", () => {
 $("saud").textContent = saudTxt + "!"; $("saudIco").textContent = saudIco;
 
 document.querySelectorAll('input[name="fig"]').forEach(c => c.addEventListener("change", () => {
-  if (!nomePessoa) { c.checked = false; $("nomeIn").focus(); return; }
+  if (!liberado) { c.checked = false; $("telIn").focus(); return; }
   ordem = ordem.filter(r => r !== c && r.checked);
   if (c.checked) {
     ordem.push(c);
@@ -313,18 +311,16 @@ document.querySelectorAll('input[name="fig"]').forEach(c => c.addEventListener("
 
 $("introForm").addEventListener("submit", e => {
   e.preventDefault();
-  const n = $("nomeIn").value.trim().replace(/\s+/g, " ");
-  if (!n) { $("nomeIn").focus(); return; }
   const dig = $("telIn").value.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
   if (!/^[1-9]{2}9?\d{8}$/.test(dig)) { $("telErro").hidden = false; $("telIn").classList.add("erro"); $("telIn").focus(); return; }
   telPessoa = mascara(dig);
-  nomePessoa = n.split(" ").map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(" ");
+  liberado = true;
   $("introForm").hidden = true;
-  $("hello").textContent = saudTxt + ", " + nomePessoa.split(" ")[0] + "! 👋 Agora escolha sua figurinha:";
+  $("hello").textContent = saudTxt + "! 👋 Agora escolha sua figurinha:";
   $("hello").hidden = false;
   $("gratis").classList.remove("is-locked");
-  registrar("digitou o nome");
-  $("nomeIn").blur();
+  registrar("informou o WhatsApp");
+  $("telIn").blur();
 });
 
 btn.addEventListener("click", () => {
