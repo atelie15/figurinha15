@@ -180,6 +180,7 @@
     box-shadow:0 0 0 8px rgba(31,164,99,0.15);}
   .go-txt{font-size:17px;line-height:1.4;margin:0 0 14px;}
   .go-txt b{color:#157a48;}
+  .go-now.big{display:block;text-decoration:none;color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;padding:12px;border-radius:100px;background:linear-gradient(135deg,var(--whats),#178250);border-bottom:4px solid #0f5e38;}
   .go-now{display:inline-block;color:#157a48;font-weight:700;font-size:15px;text-decoration:underline;cursor:pointer;}
   .site-footer{text-align:center;font-size:13px;color:rgba(38,34,28,0.6);margin:28px 0 0;}
 </style>
@@ -229,7 +230,7 @@
   <div class="go-card">
     <div class="go-num" id="goNum">5</div>
     <p class="go-txt">Você será direcionado(a) para o <b>nosso WhatsApp</b> para receber sua figurinha.</p>
-    <a class="go-now" id="goNow">Ir agora</a>
+    <a class="go-now" id="goNow" target="_blank" rel="noopener">Ir agora</a>
   </div>
 </div>
 
@@ -340,11 +341,20 @@ $("introForm").addEventListener("submit", e => {
   clearInterval(window._goT);
   window._goT = setInterval(() => {
     n--; $("goNum").textContent = Math.max(n, 0);
-    if (n <= 0) { clearInterval(window._goT); location.href = url; setTimeout(fecharGo, 1500); }
+    if (n <= 0) {
+      clearInterval(window._goT);
+      /* mostra o botão grande antes de tentar abrir: se o celular não abrir sozinho, a pessoa toca nele */
+      $("goNow").classList.add("big"); $("goNow").textContent = "Abrir WhatsApp";
+      $("goNum").textContent = "✓";
+      location.href = url;
+    }
   }, 1000);
 });
 function fecharGo(){ $("goBox").hidden = true; document.body.style.overflow = ""; }
-$("goNow").addEventListener("click", () => { clearInterval(window._goT); setTimeout(fecharGo, 800); });
+$("goNow").addEventListener("click", () => { clearInterval(window._goT); setTimeout(fecharGo, 1500); });
+/* ao voltar do WhatsApp para a página, fecha o aviso */
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !$("goBox").hidden && $("goNow").classList.contains("big")) setTimeout(fecharGo, 300); });
+window.addEventListener("pageshow", e => { if (e.persisted) fecharGo(); });
 </script>
 </body>
 </html>
