@@ -277,14 +277,14 @@
     <p class="empty">✨ Novas figurinhas em breve!</p>
   </div>
 
-  <p class="limit-note foot-limit">⚠️ Limite de <b>1 figurinha grátis + 1 surpresa por número</b> de WhatsApp.</p>
+  <p class="limit-note foot-limit">⚠️ Limite de <b>1 figurinha grátis por número</b> de WhatsApp.</p>
   <p class="site-footer">CNPJ: 23.599.519/0001-33</p>
 </div>
 
 <div class="go" id="goBox" role="alertdialog" aria-live="assertive" hidden>
   <div class="go-card">
     <div class="go-num" id="goNum">5</div>
-    <p class="go-txt">Você será direcionado(a) para o <b>nosso WhatsApp</b> para receber sua figurinha e a surpresa 🎁</p>
+    <p class="go-txt">Você será direcionado(a) para o <b>nosso WhatsApp</b> para receber sua figurinha.</p>
     <a class="go-now" id="goNow" target="_blank" rel="noopener">Ir agora</a>
     <button type="button" class="go-back" id="goBack">Voltar e trocar a figurinha</button>
   </div>
@@ -322,7 +322,7 @@ function link(){
   const eu = nomePessoa ? ` Meu nome é ${nomePessoa}.` : "";
   const no = telPessoa ? ` no WhatsApp ${telPessoa}` : "";
   let msg = "Olá!" + eu;
-  if (es.length === 1) msg = `Olá!${eu} Quero receber a figurinha grátis nº ${es[0].value}${no} e a surpresa! 🎁`;
+  if (es.length === 1) msg = `Olá!${eu} Quero receber a figurinha grátis nº ${es[0].value}${no}.`;
   if (es.length === 2) msg = `Olá!${eu} Quero receber as figurinhas grátis nº ${es[0].value} e nº ${es[1].value}${no}.`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
