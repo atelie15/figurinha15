@@ -239,6 +239,7 @@
   .tel-card .go-back{margin:8px auto 0;}
   .pick-label.big-pick{display:block;font-family:'Baloo 2',sans-serif !important;font-weight:800 !important;font-size:clamp(24px,6.6vw,32px) !important;line-height:1.15;
     color:var(--ink) !important;background:#fff;border-radius:18px;padding:14px 12px !important;margin:4px 0 18px !important;box-shadow:0 10px 24px -18px rgba(0,0,0,.45);}
+  .pick-sub{display:block;font-family:'DM Sans',sans-serif;font-weight:600;font-size:15px;color:rgba(32,28,22,0.6);margin-top:6px;}
   .pick-label.big-pick b{color:#fff;background:var(--whats);padding:0 10px;border-radius:10px;white-space:nowrap;}
 </style>
 </head>
@@ -246,7 +247,7 @@
 
 <div class="wrap">
   <div class="card free-card" id="gratis">
-    <span class="pick-label big-pick">👇 Toque para escolher <b>duas figurinhas</b></span>
+    <span class="pick-label big-pick">Escolha sua figurinha e ganhe uma <b>surpresa</b> no WhatsApp 🎁<small class="pick-sub">Toque em duas figurinhas</small></span>
     <div class="options" role="group" aria-label="Figurinhas gratuitas">
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
       <label class="opt"><input type="checkbox" name="fig" value="201"><img src="images/201.webp" alt="Figurinha 201" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 201</span></label>
@@ -278,22 +279,6 @@
 
   <p class="limit-note foot-limit">⚠️ Limite de <b>2 figurinhas grátis por número</b> de WhatsApp.</p>
   <p class="site-footer">CNPJ: 23.599.519/0001-33</p>
-</div>
-
-<div class="tel-box" id="telBox" role="dialog" aria-modal="true" aria-labelledby="saud" hidden>
-    <form class="tel-card" id="introForm">
-      <div class="tel-thumbs" id="telThumbs"></div>
-      <p class="saud-line"><span id="saudIco">👋</span> <b id="saud">Olá!</b></p>
-      <label class="tel-q" for="telIn">Em qual WhatsApp quer receber suas <b>02 figurinhas gratuitas</b>?</label>
-      <input class="intro-in" id="telIn" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="(77) 99999-9999" required>
-      <p class="tel-erro" id="telErro" hidden>Digite o número com DDD, ex.: (77) 99999-9999</p>
-      <button type="submit" class="buy" id="telOk">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
-        <span class="buy-txt"><span class="buy-main">Continuar</span></span>
-      </button>
-      <button type="button" class="go-back" id="telBack">Voltar e trocar as figurinhas</button>
-      <p class="privacy">🔒 Usamos seu número só para te enviar as figurinhas.</p>
-    </form>
 </div>
 
 <div class="go" id="goBox" role="alertdialog" aria-live="assertive" hidden>
@@ -349,39 +334,9 @@ function atualizar(){
     $("pickImg").src = es[0].closest(".opt").querySelector("img").src;
     sheet.hidden = false;
   }
-  if (es.length === 2) abrirTel();
+  if (es.length === 2) iniciarContagem();
 }
 
-/* cumprimento pelo horário de quem visita */
-function saudacao(){
-  const h = new Date().getHours();
-  if (h >= 5 && h < 12) return ["Bom dia!", "☀️"];
-  if (h >= 12 && h < 18) return ["Boa tarde!", "🌤️"];
-  return ["Boa noite!", "🌙"];
-}
-const [saudTxt, saudIco] = saudacao();
-$("saud").textContent = saudTxt; $("saudIco").textContent = saudIco;
-
-function mascara(d){
-  d = d.slice(0, 11);
-  if (d.length <= 2) return d.length ? "(" + d : "";
-  if (d.length <= 6) return "(" + d.slice(0,2) + ") " + d.slice(2);
-  if (d.length <= 10) return "(" + d.slice(0,2) + ") " + d.slice(2,6) + "-" + d.slice(6);
-  return "(" + d.slice(0,2) + ") " + d.slice(2,7) + "-" + d.slice(7);
-}
-$("telIn").addEventListener("input", () => {
-  $("telIn").value = mascara($("telIn").value.replace(/\D/g, ""));
-  $("telErro").hidden = true; $("telIn").classList.remove("erro");
-});
-
-function abrirTel(){
-  const es = escolhidas();
-  $("telThumbs").innerHTML = "";
-  es.forEach(r => { const im = document.createElement("img"); im.src = r.closest(".opt").querySelector("img").src; im.alt = "Figurinha nº " + r.value; $("telThumbs").appendChild(im); });
-  $("telBox").hidden = false; document.body.style.overflow = "hidden";
-  setTimeout(() => $("telIn").focus(), 80);
-}
-function fecharTel(){ $("telBox").hidden = true; document.body.style.overflow = ""; }
 
 /* 1) escolhe as 2 figurinhas */
 document.querySelectorAll('input[name="fig"]').forEach(c => c.addEventListener("change", () => {
@@ -392,21 +347,6 @@ document.querySelectorAll('input[name="fig"]').forEach(c => c.addEventListener("
   }
   atualizar();
 }));
-
-/* 2) digita o WhatsApp -> Continuar inicia a contagem */
-$("introForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const dig = $("telIn").value.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
-  if (!/^[1-9]{2}9?\d{8}$/.test(dig)) { $("telErro").hidden = false; $("telIn").classList.add("erro"); $("telIn").focus(); return; }
-  telPessoa = mascara(dig);
-  $("telIn").blur();
-  fecharTel();
-  iniciarContagem();
-});
-$("telBack").addEventListener("click", () => {
-  fecharTel();
-  escolhidas().forEach(r => r.checked = false); ordem = []; atualizar();
-});
 
 /* 3) aviso de 5s -> abre o nosso WhatsApp */
 function iniciarContagem(){
