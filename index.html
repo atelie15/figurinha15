@@ -225,6 +225,10 @@
   .tel-ok a{color:#157a48;}
   .is-locked .lock-msg{background:#fff !important;border:0 !important;color:#157a48 !important;box-shadow:0 6px 16px -12px rgba(0,0,0,.4);}
   #telMostra{white-space:nowrap;color:#157a48;}
+  .count-bar{display:flex;align-items:center;gap:12px;text-align:left;}
+  .count-bar img{flex:none;width:58px;height:58px;object-fit:contain;}
+  .count-bar .redir{margin:0;font-size:16px;}
+  .go-back{display:block;margin:12px auto 0;border:0;background:none;color:rgba(32,28,22,0.55);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -233,7 +237,7 @@
   <header class="hero">
     <span class="hero-tag">100% grátis</span>
     <h1>Figurinhas para o WhatsApp</h1>
-    <p>Escolha até 2 e receba no seu WhatsApp.</p>
+    <p>Escolha 2 e receba no seu WhatsApp.</p>
   </header>
   <form class="tel-card" id="introForm">
     <p class="saud-line"><span id="saudIco">👋</span> <b id="saud">Olá!</b></p>
@@ -250,7 +254,7 @@
 
   <div class="card free-card is-locked" id="gratis">
     <p class="lock-msg">🔒 Digite seu WhatsApp acima para escolher as figurinhas</p>
-    <span class="pick-label">Toque para escolher até duas figurinhas</span>
+    <span class="pick-label">Toque para escolher <b>duas figurinhas</b></span>
     <div class="options" role="group" aria-label="Figurinhas gratuitas">
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
       <label class="opt"><input type="checkbox" name="fig" value="201"><img src="images/201.webp" alt="Figurinha 201" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 201</span></label>
@@ -289,19 +293,14 @@
     <div class="go-num" id="goNum">5</div>
     <p class="go-txt">Você será direcionado(a) para o <b>nosso WhatsApp</b> para receber suas figurinhas.</p>
     <a class="go-now" id="goNow" target="_blank" rel="noopener">Ir agora</a>
+    <button type="button" class="go-back" id="goBack">Voltar e trocar as figurinhas</button>
   </div>
 </div>
 
 <div class="sheet" id="sheet" hidden>
-  <div class="sheet-in">
-    <div class="pick-row">
-      <img id="pickImg" alt="Figurinha escolhida">
-      <p class="redir">Quer receber <span id="figTxt">a figurinha</span> <b class="fig-num" id="figNum"></b> no WhatsApp <b id="telMostra"></b>?</p>
-    </div>
-    <button type="button" class="buy" id="buyBtn">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
-      <span class="buy-txt"><span class="buy-main">Receber no WhatsApp</span></span>
-    </button>
+  <div class="sheet-in count-bar">
+    <img id="pickImg" alt="Figurinha escolhida">
+    <p class="redir" id="contaTxt">Você escolheu a <b id="figNum"></b>. <b>Escolha mais uma!</b></p>
   </div>
 </div>
 
@@ -321,7 +320,7 @@ function registrar(etapa, figurinha){
   try { fetch(PLANILHA_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: dados }); } catch (e) {}
 }
 
-const sheet = $("sheet"), btn = $("buyBtn");
+const sheet = $("sheet");
 const MAX = 2;
 let ordem = [];   /* ordem em que foram marcadas, para trocar a mais antiga quando passar de 2 */
 function escolhidas(){ return ordem.filter(r => r.checked); }
@@ -336,14 +335,13 @@ function link(){
 }
 function atualizar(){
   const es = escolhidas();
-  if (!es.length) { sheet.hidden = true; return; }
-  $("figTxt").textContent = es.length === 2 ? "as figurinhas" : "a figurinha";
-  $("figNum").textContent = es.map(r => "nº " + r.value).join(" e ");
-  $("telMostra").textContent = telPessoa;
-  const ult = es[es.length - 1];
-  $("pickImg").src = ult.closest(".opt").querySelector("img").src;
-  $("pickImg").alt = "Figurinha nº " + ult.value;
-  sheet.hidden = false;
+  if (es.length !== 1) { sheet.hidden = true; }
+  if (es.length === 1) {
+    $("figNum").textContent = "nº " + es[0].value;
+    $("pickImg").src = es[0].closest(".opt").querySelector("img").src;
+    sheet.hidden = false;
+  }
+  if (es.length === 2) iniciarContagem();
 }
 
 /* cumprimento pelo horário de quem visita */
@@ -400,10 +398,10 @@ document.querySelectorAll('input[name="fig"]').forEach(c => c.addEventListener("
 }));
 
 /* 3) Receber no WhatsApp -> aviso de 5s -> abre o nosso WhatsApp */
-btn.addEventListener("click", () => {
-  if (!escolhidas().length) return;
+function iniciarContagem(){
+  if (escolhidas().length !== 2) return;
   const fig = escolhidas().map(r => r.value).join(",");
-  registrar("foi para o WhatsApp", fig);
+  registrar("escolheu as 2 figurinhas", fig);
   if (window.gtag) gtag('event', 'clique_pedir', { value: 0, currency: 'BRL', opcao: fig });
   const url = link();
   $("goNow").href = url; $("goNow").classList.remove("big"); $("goNow").textContent = "Ir agora";
@@ -419,9 +417,13 @@ btn.addEventListener("click", () => {
       location.href = url;
     }
   }, 1000);
-});
+}
 function fecharGo(){ $("goBox").hidden = true; document.body.style.overflow = ""; }
 $("goNow").addEventListener("click", () => { clearInterval(window._goT); setTimeout(fecharGo, 1500); });
+$("goBack").addEventListener("click", () => {
+  clearInterval(window._goT); fecharGo();
+  escolhidas().forEach(r => r.checked = false); ordem = []; atualizar();
+});
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !$("goBox").hidden && $("goNow").classList.contains("big")) setTimeout(fecharGo, 300); });
 window.addEventListener("pageshow", e => { if (e.persisted) fecharGo(); });
 </script>
