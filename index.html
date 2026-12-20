@@ -247,7 +247,7 @@
 
 <div class="wrap">
   <div class="card free-card" id="gratis">
-    <span class="pick-label big-pick">Escolha sua figurinha e ganhe uma <b>surpresa</b> no WhatsApp 🎁<small class="pick-sub">Toque em duas figurinhas</small></span>
+    <span class="pick-label big-pick">Escolha sua figurinha e ganhe uma <b>surpresa</b> no WhatsApp 🎁<small class="pick-sub">Toque na figurinha que você quer</small></span>
     <div class="options" role="group" aria-label="Figurinhas gratuitas">
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
       <label class="opt"><input type="checkbox" name="fig" value="201"><img src="images/201.webp" alt="Figurinha 201" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 201</span></label>
@@ -277,16 +277,16 @@
     <p class="empty">✨ Novas figurinhas em breve!</p>
   </div>
 
-  <p class="limit-note foot-limit">⚠️ Limite de <b>2 figurinhas grátis por número</b> de WhatsApp.</p>
+  <p class="limit-note foot-limit">⚠️ Limite de <b>1 figurinha grátis + 1 surpresa por número</b> de WhatsApp.</p>
   <p class="site-footer">CNPJ: 23.599.519/0001-33</p>
 </div>
 
 <div class="go" id="goBox" role="alertdialog" aria-live="assertive" hidden>
   <div class="go-card">
     <div class="go-num" id="goNum">5</div>
-    <p class="go-txt">Você será direcionado(a) para o <b>nosso WhatsApp</b> para receber suas figurinhas.</p>
+    <p class="go-txt">Você será direcionado(a) para o <b>nosso WhatsApp</b> para receber sua figurinha e a surpresa 🎁</p>
     <a class="go-now" id="goNow" target="_blank" rel="noopener">Ir agora</a>
-    <button type="button" class="go-back" id="goBack">Voltar e trocar as figurinhas</button>
+    <button type="button" class="go-back" id="goBack">Voltar e trocar a figurinha</button>
   </div>
 </div>
 
@@ -314,7 +314,7 @@ function registrar(etapa, figurinha){
 }
 
 const sheet = $("sheet");
-const MAX = 2;
+const MAX = 1;
 let ordem = [];   /* ordem em que foram marcadas, para trocar a mais antiga quando passar de 2 */
 function escolhidas(){ return ordem.filter(r => r.checked); }
 function link(){
@@ -322,19 +322,14 @@ function link(){
   const eu = nomePessoa ? ` Meu nome é ${nomePessoa}.` : "";
   const no = telPessoa ? ` no WhatsApp ${telPessoa}` : "";
   let msg = "Olá!" + eu;
-  if (es.length === 1) msg = `Olá!${eu} Quero receber a figurinha grátis nº ${es[0].value}${no}.`;
+  if (es.length === 1) msg = `Olá!${eu} Quero receber a figurinha grátis nº ${es[0].value}${no} e a surpresa! 🎁`;
   if (es.length === 2) msg = `Olá!${eu} Quero receber as figurinhas grátis nº ${es[0].value} e nº ${es[1].value}${no}.`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
 function atualizar(){
   const es = escolhidas();
-  if (es.length !== 1) { sheet.hidden = true; }
-  if (es.length === 1) {
-    $("figNum").textContent = "nº " + es[0].value;
-    $("pickImg").src = es[0].closest(".opt").querySelector("img").src;
-    sheet.hidden = false;
-  }
-  if (es.length === 2) iniciarContagem();
+  sheet.hidden = true;
+  if (es.length === 1) iniciarContagem();
 }
 
 
@@ -350,9 +345,9 @@ document.querySelectorAll('input[name="fig"]').forEach(c => c.addEventListener("
 
 /* 3) aviso de 5s -> abre o nosso WhatsApp */
 function iniciarContagem(){
-  if (escolhidas().length !== 2) return;
+  if (escolhidas().length !== 1) return;
   const fig = escolhidas().map(r => r.value).join(",");
-  registrar("pediu as figurinhas", fig);
+  registrar("pediu a figurinha", fig);
   if (window.gtag) gtag('event', 'clique_pedir', { value: 0, currency: 'BRL', opcao: fig });
   const url = link();
   $("goNow").href = url; $("goNow").classList.remove("big"); $("goNow").textContent = "Ir agora";
