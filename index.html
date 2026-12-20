@@ -155,6 +155,16 @@
   .intro-ok{width:100%;border:0;cursor:pointer;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;padding:11px;border-radius:100px;color:#fff;
     background:linear-gradient(135deg,var(--whats),#178250);border-bottom:4px solid #0f5e38;}
   .intro-skip{margin-top:8px;border:0;background:none;color:rgba(32,28,22,0.5);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;}
+  .name-card{background:#fff;border:2px solid rgba(31,164,99,0.35);border-radius:24px;padding:20px 18px 18px;margin:0 0 18px;text-align:center;box-shadow:0 18px 40px -24px rgba(32,28,22,0.35);}
+  .name-card[hidden]{display:none;}
+  .name-card h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;margin:0 0 6px;color:#157a48;}
+  .hello{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;line-height:1.2;color:#157a48;margin:0 0 14px;}
+  .hello[hidden]{display:none;}
+  .lock-msg{display:none;}
+  .is-locked{position:relative;}
+  .is-locked .lock-msg{display:block;position:sticky;top:12px;z-index:3;margin:0 0 10px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:16px;
+    background:#fff3e0;color:#7a4a0c;border:1.5px dashed rgba(232,163,61,0.8);border-radius:14px;padding:8px 10px;}
+  .is-locked .options,.is-locked .pick-label{opacity:.35;filter:grayscale(.6);pointer-events:none;user-select:none;}
   .site-footer{text-align:center;font-size:13px;color:rgba(38,34,28,0.6);margin:28px 0 0;}
 </style>
 </head>
@@ -164,7 +174,17 @@
   <div class="eyebrow">Para WhatsApp</div>
   <h1>Figurinhas <span>para o WhatsApp</span></h1>
   <p class="sub">Escolha a sua e receba <b>grátis</b> direto no WhatsApp.</p>
-  <div class="card free-card" id="gratis">
+  <form class="name-card" id="introForm">
+    <div class="intro-ico" id="saudIco">👋</div>
+    <h2 id="saud">Olá!</h2>
+    <label class="intro-q" for="nomeIn">Qual é o seu nome?</label>
+    <input class="intro-in" id="nomeIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Digite seu nome" required>
+    <button type="submit" class="intro-ok">Continuar</button>
+  </form>
+  <p class="hello" id="hello" hidden></p>
+
+  <div class="card free-card is-locked" id="gratis">
+    <p class="lock-msg" id="lockMsg">🔒 Diga seu nome acima para escolher sua figurinha</p>
     <span class="pick-label">👇 Toque na figurinha que você quer<small class="pick-hint">Escolha apenas uma figurinha.</small></span>
     <div class="options" role="group" aria-label="Figurinhas gratuitas">
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
@@ -197,16 +217,6 @@
 
   <p class="limit-note foot-limit">⚠️ Limite de <b>1 figurinha grátis por número</b> de WhatsApp.</p>
   <p class="site-footer">CNPJ: 23.599.519/0001-33</p>
-</div>
-
-<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="saud" hidden>
-  <form class="intro-card" id="introForm">
-    <div class="intro-ico" id="saudIco">👋</div>
-    <h2 id="saud">Olá!</h2>
-    <label class="intro-q" for="nomeIn">Qual é o seu nome?</label>
-    <input class="intro-in" id="nomeIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Digite seu nome" required>
-    <button type="submit" class="intro-ok">Continuar</button>
-  </form>
 </div>
 
 <div class="sheet" id="sheet" hidden>
@@ -253,28 +263,23 @@ function atualizar(){
   sheet.hidden = false;
 }
 
-/* ao escolher a figurinha: pergunta o nome (com bom dia / boa tarde / boa noite) antes de mostrar o botão */
+/* nome no topo: bom dia / boa tarde / boa noite e só depois libera as figurinhas */
 function saudacao(){
   const h = new Date().getHours();
-  if (h >= 5 && h < 12) return ["Bom dia!", "☀️"];
-  if (h >= 12 && h < 18) return ["Boa tarde!", "🌤️"];
-  return ["Boa noite!", "🌙"];
+  if (h >= 5 && h < 12) return ["Bom dia", "☀️"];
+  if (h >= 12 && h < 18) return ["Boa tarde", "🌤️"];
+  return ["Boa noite", "🌙"];
 }
-function abrirNome(){
-  const [t, ico] = saudacao();
-  $("saud").textContent = t; $("saudIco").textContent = ico;
-  $("intro").hidden = false; document.body.style.overflow = "hidden";
-  setTimeout(() => $("nomeIn").focus(), 60);
-}
-function fecharNome(){ $("intro").hidden = true; document.body.style.overflow = ""; }
+const [saudTxt, saudIco] = saudacao();
+$("saud").textContent = saudTxt + "!"; $("saudIco").textContent = saudIco;
 
 document.querySelectorAll('input[name="fig"]').forEach(c => c.addEventListener("change", () => {
+  if (!nomePessoa) { c.checked = false; $("nomeIn").focus(); return; }
   ordem = ordem.filter(r => r !== c && r.checked);
   if (c.checked) {
     ordem.push(c);
     while (ordem.length > MAX) { ordem.shift().checked = false; }
   }
-  if (c.checked && !nomePessoa) { sheet.hidden = true; abrirNome(); return; }
   atualizar();
 }));
 
@@ -283,15 +288,11 @@ $("introForm").addEventListener("submit", e => {
   const n = $("nomeIn").value.trim().replace(/\s+/g, " ");
   if (!n) { $("nomeIn").focus(); return; }
   nomePessoa = n.split(" ").map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(" ");
-  fecharNome();
-  atualizar();
-});
-/* tocar fora da janela cancela a escolha */
-$("intro").addEventListener("click", e => {
-  if (e.target !== $("intro")) return;
-  fecharNome();
-  escolhidas().forEach(r => r.checked = false); ordem = [];
-  atualizar();
+  $("introForm").hidden = true;
+  $("hello").textContent = saudTxt + ", " + nomePessoa.split(" ")[0] + "! 👋 Agora escolha sua figurinha:";
+  $("hello").hidden = false;
+  $("gratis").classList.remove("is-locked");
+  $("nomeIn").blur();
 });
 
 btn.addEventListener("click", () => {
