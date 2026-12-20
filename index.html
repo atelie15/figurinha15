@@ -149,6 +149,8 @@
   .intro{position:fixed;inset:0;z-index:30;background:rgba(250,246,240,0.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:18px;}
   .intro[hidden]{display:none;}
   .intro-card{background:#fff;width:100%;max-width:380px;border-radius:24px;padding:24px 20px 16px;text-align:center;box-shadow:0 24px 50px -20px rgba(0,0,0,.45);animation:surge .3s ease;}
+  .intro-about{font-size:13.5px;line-height:1.4;color:rgba(32,28,22,0.7);margin:0 0 14px;padding:0 0 12px;border-bottom:1.5px dashed var(--line);}
+  .intro-about b{color:var(--pop);}
   .intro-ico{font-size:44px;line-height:1;margin-bottom:4px;}
   .intro-card h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;margin:0 0 6px;color:#157a48;}
   .intro-q{display:block;font-size:17px;margin:0 0 10px;color:rgba(32,28,22,0.8);}
@@ -204,6 +206,7 @@
 
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="saud">
   <form class="intro-card" id="introForm">
+    <p class="intro-about">Somos o <b>Ateliê15</b>, ateliê de arte e ilustração.<br>Figurinhas feitas com carinho para você! 💚</p>
     <div class="intro-ico" id="saudIco">👋</div>
     <h2 id="saud">Olá!</h2>
     <label class="intro-q" for="nomeIn">Qual é o seu nome?</label>
