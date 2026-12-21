@@ -386,6 +386,7 @@ function perguntarWhats(){
   sheet.hidden = true;
   $("goImgs").innerHTML = "";
   es.forEach(r => { const im = document.createElement("img"); im.src = r.closest(".opt").querySelector("img").src; im.alt = "Figurinha nº " + r.value; $("goImgs").appendChild(im); });
+  registrar("escolheu as 2 figurinhas", es.map(r => r.value).join(","));
   $("goBox").hidden = false; document.body.style.overflow = "hidden";
   setTimeout(() => $("telIn").focus(), 80);
 }
