@@ -272,7 +272,8 @@
   </form>
   <p class="tel-ok" id="telInfo" hidden></p>
 
-  <div class="card free-card" id="gratis">
+  <div class="card free-card is-locked" id="gratis">
+    <p class="lock-msg">🔒 Responda acima para escolher sua figurinha</p>
     <span class="pick-label big-pick">Escolha sua figurinha 🎁<small class="pick-sub" id="pickSub">Depois de escolher, você será direcionado(a) para o nosso <b class="wa-word">WhatsApp</b> para receber a figurinha.</small></span>
     <div class="options" role="group" aria-label="Figurinhas gratuitas">
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
@@ -383,6 +384,7 @@ $("telForm").addEventListener("submit", e => {
   if (!/^[1-9]{2}9?\d{8}$/.test(dig)) { $("telErro").hidden = false; $("telIn").classList.add("erro"); $("telIn").focus(); return; }
   telPessoa = mascara(dig); MAX = 2;
   $("telForm").hidden = true;
+  $("gratis").classList.remove("is-locked");
   $("telInfo").innerHTML = "🎉 Liberado! Escolha <b>2 figurinhas</b> para o WhatsApp <b>" + telPessoa + "</b>.";
   $("telInfo").hidden = false;
   $("pickSub").innerHTML = 'Escolha <b class="wa-word">duas</b> e depois você vai para o nosso <b class="wa-word">WhatsApp</b> para receber.';
@@ -392,11 +394,16 @@ $("telForm").addEventListener("submit", e => {
 });
 $("telPula").addEventListener("click", () => {
   $("telForm").hidden = true;
+  $("gratis").classList.remove("is-locked");
+  $("telInfo").innerHTML = "👍 Tudo certo! Escolha <b>1 figurinha</b>.";
+  $("telInfo").hidden = false;
+  registrar("quis só 1 figurinha");
   $("gratis").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 /* 1) escolhe as figurinhas (1, ou 2 com WhatsApp) */
 document.querySelectorAll('input[name="fig"]').forEach(c => c.addEventListener("change", () => {
+  if ($("gratis").classList.contains("is-locked")) { c.checked = false; $("telForm").scrollIntoView({ behavior: "smooth" }); return; }
   ordem = ordem.filter(r => r !== c && r.checked);
   if (c.checked) {
     ordem.push(c);
