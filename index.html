@@ -252,6 +252,8 @@
   .bonus-title b{color:#fff;background:var(--whats);padding:0 8px;border-radius:9px;white-space:nowrap;}
   .opc{color:rgba(32,28,22,0.5);font-size:14px;}
   .bonus-card .go-no{margin-top:8px;}
+  .bonus-card .go-yes{font-size:clamp(17px,4.8vw,21px);padding:12px 10px;}
+  .bonus-card .go-no{font-size:14px;line-height:1.3;}
   .tel-ok{background:#fff;border-radius:14px;padding:10px 12px;font-size:15px;margin:0 0 16px;text-align:center;box-shadow:0 6px 16px -12px rgba(0,0,0,.4);}
   .go-imgs{display:flex;justify-content:center;gap:12px;margin:0 0 10px;}
   .go-imgs img{width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18));}
@@ -263,12 +265,12 @@
 
 <div class="wrap">
   <form class="tel-card bonus-card" id="telForm">
-    <p class="bonus-title">🎁 Quer ganhar <b>2 figurinhas</b>?</p>
-    <label class="tel-q" for="telIn">Digite seu WhatsApp e escolha duas. <span class="opc">(opcional)</span></label>
+    <p class="bonus-title">🎁 Quer ganhar <b>02 figurinhas</b> gratuitas?</p>
+    <label class="tel-q" for="telIn">Basta informar seu número de WhatsApp e receber <b>mais uma figurinha de presente!</b></label>
     <input class="intro-in" id="telIn" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="(77) 99999-9999">
     <p class="tel-erro" id="telErro" hidden>Digite o número com DDD, ex.: (77) 99999-9999</p>
-    <button type="submit" class="go-yes">Liberar 2 figurinhas</button>
-    <button type="button" class="go-no" id="telPula">Não, quero só 1 figurinha</button>
+    <button type="submit" class="go-yes">🟢 SIM! Quero ganhar 02 figurinhas</button>
+    <button type="button" class="go-no" id="telPula">Quero apenas 01 figurinha, sem informar meu WhatsApp</button>
   </form>
   <p class="tel-ok" id="telInfo" hidden></p>
 
