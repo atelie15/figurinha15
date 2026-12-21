@@ -259,7 +259,6 @@
   .go-imgs{display:flex;justify-content:center;gap:12px;margin:0 0 10px;}
   .go-imgs img{width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18));}
   .go-imgs img + img{width:96px;height:96px;}
-  #soEsta{color:#157a48;font-size:14px;}
 </style>
 </head>
 <body>
@@ -267,16 +266,15 @@
 <div class="wrap">
   <form class="tel-card bonus-card" id="telForm">
     <label class="bonus-title" for="telIn">🎁 Digite seu WhatsApp e enviaremos para você <b>duas figurinhas gratuitas</b>.</label>
-    <input class="intro-in" id="telIn" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="(77) 99999-9999">
+    <input class="intro-in" id="telIn" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="(77) 99999-9999" required>
     <p class="tel-erro" id="telErro" hidden>Digite o número com DDD, ex.: (77) 99999-9999</p>
     <button type="submit" class="go-yes">Continuar</button>
-    <p class="opc-note">Sem número? Deixe em branco e toque em Continuar para ganhar 1 figurinha.</p>
   </form>
   <p class="tel-ok" id="telInfo" hidden></p>
 
   <div class="card free-card is-locked" id="gratis">
-    <p class="lock-msg">🔒 Toque em Continuar acima para escolher sua figurinha</p>
-    <span class="pick-label big-pick">Escolha sua figurinha 🎁<small class="pick-sub" id="pickSub">Depois de escolher, você será direcionado(a) para o nosso <b class="wa-word">WhatsApp</b> para receber a figurinha.</small></span>
+    <p class="lock-msg">🔒 Digite seu WhatsApp acima para escolher suas figurinhas</p>
+    <span class="pick-label big-pick">Escolha suas figurinhas 🎁<small class="pick-sub" id="pickSub">Depois de escolher, você será direcionado(a) para o nosso <b class="wa-word">WhatsApp</b> para receber a figurinha.</small></span>
     <div class="options" role="group" aria-label="Figurinhas gratuitas">
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
       <label class="opt"><input type="checkbox" name="fig" value="201"><img src="images/201.webp" alt="Figurinha 201" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 201</span></label>
@@ -307,7 +305,7 @@
     <p class="empty">✨ Novas figurinhas em breve!</p>
   </div>
 
-  <p class="limit-note foot-limit">⚠️ Limite de <b>1 figurinha grátis por número</b> de WhatsApp (ou <b>2</b> para quem informa o WhatsApp).</p>
+  <p class="limit-note foot-limit">⚠️ Limite de <b>2 figurinhas grátis por número</b> de WhatsApp.</p>
   <p class="site-footer">CNPJ: 23.599.519/0001-33</p>
 </div>
 
@@ -323,7 +321,7 @@
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-in count-bar">
     <img id="pickImg" alt="Figurinha escolhida">
-    <p class="redir" id="contaTxt">Você escolheu a <b id="figNum"></b>. <b>Escolha mais uma!</b><br><a href="#" id="soEsta">ou receber só esta</a></p>
+    <p class="redir" id="contaTxt">Você escolheu a <b id="figNum"></b>. <b>Escolha mais uma!</b></p>
   </div>
 </div>
 
@@ -383,7 +381,6 @@ $("telIn").addEventListener("input", () => {
 $("telForm").addEventListener("submit", e => {
   e.preventDefault();
   const dig = $("telIn").value.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
-  if (!dig) { soUma(); return; }
   if (!/^[1-9]{2}9?\d{8}$/.test(dig)) { $("telErro").hidden = false; $("telIn").classList.add("erro"); $("telIn").focus(); return; }
   telPessoa = mascara(dig); MAX = 2;
   $("telForm").hidden = true;
@@ -395,14 +392,6 @@ $("telForm").addEventListener("submit", e => {
   registrar("informou o WhatsApp");
   $("gratis").scrollIntoView({ behavior: "smooth", block: "start" });
 });
-function soUma(){
-  $("telForm").hidden = true;
-  $("gratis").classList.remove("is-locked");
-  $("telInfo").innerHTML = "👍 Tudo certo! Escolha <b>1 figurinha</b>.";
-  $("telInfo").hidden = false;
-  registrar("quis só 1 figurinha");
-  $("gratis").scrollIntoView({ behavior: "smooth", block: "start" });
-}
 
 /* 1) escolhe as figurinhas (1, ou 2 com WhatsApp) */
 document.querySelectorAll('input[name="fig"]').forEach(c => c.addEventListener("change", () => {
@@ -414,7 +403,6 @@ document.querySelectorAll('input[name="fig"]').forEach(c => c.addEventListener("
   }
   atualizar();
 }));
-$("soEsta").addEventListener("click", e => { e.preventDefault(); perguntarWhats(); });
 
 /* 2) pergunta se quer ir para o WhatsApp */
 function perguntarWhats(){
