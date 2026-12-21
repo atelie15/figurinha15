@@ -252,7 +252,7 @@
   .bonus-title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(22px,6vw,28px);line-height:1.15;margin:0 0 6px;}
   .bonus-title b{color:#fff;background:var(--whats);padding:0 8px;border-radius:9px;white-space:nowrap;}
   .opc{color:rgba(32,28,22,0.5);font-size:14px;}
-  .bonus-card .go-no{margin-top:8px;}
+  .opc-note{font-size:13px;color:rgba(32,28,22,0.55);margin:8px 0 0;line-height:1.35;}
   .bonus-card .go-yes{font-size:clamp(17px,4.8vw,21px);padding:12px 10px;}
   .bonus-card .go-no{font-size:14px;line-height:1.3;}
   .tel-ok{background:#fff;border-radius:14px;padding:10px 12px;font-size:15px;margin:0 0 16px;text-align:center;box-shadow:0 6px 16px -12px rgba(0,0,0,.4);}
@@ -269,13 +269,13 @@
     <label class="bonus-title" for="telIn">🎁 Digite seu WhatsApp e enviaremos para você <b>duas figurinhas gratuitas</b>.</label>
     <input class="intro-in" id="telIn" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="(77) 99999-9999">
     <p class="tel-erro" id="telErro" hidden>Digite o número com DDD, ex.: (77) 99999-9999</p>
-    <button type="submit" class="go-yes">🟢 SIM! Quero ganhar 02 figurinhas</button>
-    <button type="button" class="go-no" id="telPula">Quero apenas 01 figurinha, sem informar meu WhatsApp</button>
+    <button type="submit" class="go-yes">Continuar</button>
+    <p class="opc-note">Sem número? Deixe em branco e toque em Continuar para ganhar 1 figurinha.</p>
   </form>
   <p class="tel-ok" id="telInfo" hidden></p>
 
   <div class="card free-card is-locked" id="gratis">
-    <p class="lock-msg">🔒 Responda acima para escolher sua figurinha</p>
+    <p class="lock-msg">🔒 Toque em Continuar acima para escolher sua figurinha</p>
     <span class="pick-label big-pick">Escolha sua figurinha 🎁<small class="pick-sub" id="pickSub">Depois de escolher, você será direcionado(a) para o nosso <b class="wa-word">WhatsApp</b> para receber a figurinha.</small></span>
     <div class="options" role="group" aria-label="Figurinhas gratuitas">
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
@@ -383,6 +383,7 @@ $("telIn").addEventListener("input", () => {
 $("telForm").addEventListener("submit", e => {
   e.preventDefault();
   const dig = $("telIn").value.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+  if (!dig) { soUma(); return; }
   if (!/^[1-9]{2}9?\d{8}$/.test(dig)) { $("telErro").hidden = false; $("telIn").classList.add("erro"); $("telIn").focus(); return; }
   telPessoa = mascara(dig); MAX = 2;
   $("telForm").hidden = true;
@@ -394,14 +395,14 @@ $("telForm").addEventListener("submit", e => {
   registrar("informou o WhatsApp");
   $("gratis").scrollIntoView({ behavior: "smooth", block: "start" });
 });
-$("telPula").addEventListener("click", () => {
+function soUma(){
   $("telForm").hidden = true;
   $("gratis").classList.remove("is-locked");
   $("telInfo").innerHTML = "👍 Tudo certo! Escolha <b>1 figurinha</b>.";
   $("telInfo").hidden = false;
   registrar("quis só 1 figurinha");
   $("gratis").scrollIntoView({ behavior: "smooth", block: "start" });
-});
+}
 
 /* 1) escolhe as figurinhas (1, ou 2 com WhatsApp) */
 document.querySelectorAll('input[name="fig"]').forEach(c => c.addEventListener("change", () => {
