@@ -290,10 +290,6 @@
 <body>
 
 <div class="wrap">
-  <ol class="steps">
-    <li id="st1"><span>1</span> Escolha uma figurinha</li>
-    <li><span>2</span> Envie o número do WhatsApp que receberá a figurinha</li>
-  </ol>
   <div class="card free-card" id="gratis">
     <span class="pick-label big-pick">👇 Escolha abaixo <b>uma figurinha grátis</b></span>
     <div class="options" role="group" aria-label="Figurinhas gratuitas">
@@ -421,13 +417,13 @@ function perguntarWhats(){
   const r = es[0];
   $("goImg").src = r.closest(".opt").querySelector("img").src; $("goImg").alt = "Figurinha nº " + r.value; $("goImg").hidden = false;
   $("step2Txt").innerHTML = "Para qual número de WhatsApp podemos enviar a <b>figurinha nº " + r.value + "</b>? Informe com DDD.";
-  $("goBox").classList.remove("is-off"); $("st1").classList.add("done");
+  $("goBox").classList.remove("is-off");
   $("telIn").disabled = false; $("telOk").disabled = false;
   registrar("escolheu a figurinha", r.value);
   setTimeout(() => $("telIn").focus(), 80);
 }
 function travarPasso2(){
-  $("goBox").classList.add("is-off"); $("st1").classList.remove("done");
+  $("goBox").classList.add("is-off");
   $("telIn").disabled = true; $("telOk").disabled = true; $("goImg").hidden = true;
   $("step2Txt").innerHTML = "Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>? Informe com DDD.";
 }
