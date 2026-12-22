@@ -280,7 +280,7 @@
   .step2-row .go-yes{width:auto;flex:none;font-size:17px;padding:10px 16px;}
   .step2-lock{display:none;margin:0 0 8px;font-size:14px;color:#7a4a0c;background:#fff3e0;border:1.5px dashed rgba(232,163,61,0.8);border-radius:12px;padding:6px 10px;text-align:center;}
   .step2.is-off{display:none;}
-  .step2{animation:desce .3s ease;}
+  .step2{animation:desce .3s ease;will-change:transform;}
   @keyframes desce{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:none;}}
   .step2.is-off .step2-row,.step2.is-off .step2-tit{opacity:.4;filter:grayscale(.7);}
   .step2.is-off .step-n{background:#9a9a9a;}
@@ -445,6 +445,21 @@ $("telForm").addEventListener("submit", e => {
   if (!w) location.href = url;
   $("telIn").blur();
 });
+
+/* no celular, quando o teclado abre, mantém o quadro do WhatsApp colado no topo da área visível */
+(function(){
+  const vv = window.visualViewport; if (!vv) return;
+  function fixar(){
+    const box = $("goBox");
+    if (box.classList.contains("is-off")) { box.style.transform = ""; return; }
+    box.style.transform = vv.offsetTop > 0 ? "translateY(" + vv.offsetTop + "px)" : "";
+  }
+  vv.addEventListener("resize", fixar);
+  vv.addEventListener("scroll", fixar);
+  window.addEventListener("scroll", fixar, { passive: true });
+  $("telIn").addEventListener("focus", () => setTimeout(fixar, 300));
+  $("telIn").addEventListener("blur", () => setTimeout(fixar, 300));
+})();
 </script>
 </body>
 </html>
