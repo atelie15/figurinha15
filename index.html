@@ -263,11 +263,18 @@
   .go-imgs img + img{width:96px;height:96px;}
   .intro-txt{font-size:17px;line-height:1.45;text-align:center;color:rgba(32,28,22,0.8);margin:6px 8px 16px;}
   .intro-txt b{color:#157a48;}
+  .steps{list-style:none;margin:4px 0 16px;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .steps li{display:flex;align-items:center;gap:10px;text-align:left;font-size:16px;line-height:1.3;color:var(--ink);}
+  .steps span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--whats);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;}
 </style>
 </head>
 <body>
 
 <div class="wrap">
+  <ol class="steps">
+    <li><span>1</span> Escolha uma figurinha</li>
+    <li><span>2</span> Envie o número do WhatsApp que receberá a figurinha</li>
+  </ol>
   <div class="card free-card" id="gratis">
     <span class="pick-label big-pick">👇 Escolha abaixo <b>uma figurinha grátis</b></span>
     <div class="options" role="group" aria-label="Figurinhas gratuitas">
