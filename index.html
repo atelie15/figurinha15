@@ -249,6 +249,7 @@
   .go-yes:active{transform:translateY(2px);border-bottom-width:2px;}
   .go-no{display:block;width:100%;margin:10px 0 0;padding:10px;border:1.5px solid #e2dcd3;border-radius:100px;background:#fff;color:rgba(32,28,22,0.7);font:inherit;font-size:15px;cursor:pointer;}
   label.bonus-title{display:block;margin-bottom:6px;}
+  .ddd-txt{font-size:16px;margin:0 0 6px;color:rgba(32,28,22,0.75);}
   .tel-priv{margin:0 0 12px !important;font-size:13.5px;}
   .bonus-title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(22px,6vw,28px);line-height:1.15;margin:0 0 6px;}
   .bonus-title b{color:#fff;background:var(--whats);padding:0 8px;border-radius:9px;white-space:nowrap;}
@@ -305,7 +306,8 @@
 <div class="go" id="goBox" role="dialog" aria-modal="true" aria-labelledby="telTit" hidden>
   <form class="go-card bonus-card" id="telForm">
     <div class="go-imgs" id="goImgs"></div>
-    <label class="bonus-title" id="telTit" for="telIn">🎁 Digite o número do WhatsApp para o qual enviaremos a <b>figurinha gratuita</b>.</label>
+    <label class="bonus-title" id="telTit" for="telIn">😊 Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?</label>
+    <p class="ddd-txt">Informe o número com DDD, por favor.</p>
     <p class="privacy tel-priv">🔒 Usaremos seu número apenas para enviar a figurinha.</p>
     <input class="intro-in" id="telIn" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="(77) 99999-9999" required>
     <p class="tel-erro" id="telErro" hidden>Digite o número com DDD, ex.: (77) 99999-9999</p>
