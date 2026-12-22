@@ -194,7 +194,7 @@
 
   /* ===== visual limpo ===== */
   body{background:#ECE5DD !important;}   /* bege do fundo das conversas do WhatsApp */
-  .wrap{max-width:720px;padding:20px 16px 200px;}
+  .wrap{max-width:720px;padding:20px 16px 40px;}
   .hero{background:#1FA463;color:#fff;border-radius:20px;padding:26px 20px 24px;margin:0 0 22px;text-align:center;}
   .hero-tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,0.18);padding:5px 12px;border-radius:999px;margin-bottom:10px;}
   .hero h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(26px,7vw,36px);line-height:1.1;margin:0 0 6px;transform:none;color:#fff;}
@@ -266,8 +266,8 @@
   .steps{list-style:none;margin:4px 0 16px;padding:0;display:flex;flex-direction:column;gap:8px;}
   .steps li{display:flex;align-items:center;gap:10px;text-align:left;font-size:16px;line-height:1.3;color:var(--ink);}
   .steps span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--whats);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;}
-  .step2{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -12px 30px -18px rgba(0,0,0,.45);
-    padding:12px 14px calc(12px + env(safe-area-inset-bottom));}
+  .step2{position:fixed;left:0;right:0;top:0;z-index:20;background:#fff;border-radius:0 0 22px 22px;box-shadow:0 12px 30px -18px rgba(0,0,0,.45);
+    padding:calc(12px + env(safe-area-inset-top)) 14px 12px;}
   .step2-in{max-width:520px;margin:0 auto;}
   .step2-head{display:flex;align-items:center;gap:10px;text-align:left;margin:0 0 8px;}
   .step-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--whats);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;}
@@ -280,7 +280,8 @@
   .step2-row .go-yes{width:auto;flex:none;font-size:17px;padding:10px 16px;}
   .step2-lock{display:none;margin:0 0 8px;font-size:14px;color:#7a4a0c;background:#fff3e0;border:1.5px dashed rgba(232,163,61,0.8);border-radius:12px;padding:6px 10px;text-align:center;}
   .step2.is-off{display:none;}
-  .step2{animation:surge .3s ease;}
+  .step2{animation:desce .3s ease;}
+  @keyframes desce{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:none;}}
   .step2.is-off .step2-row,.step2.is-off .step2-tit{opacity:.4;filter:grayscale(.7);}
   .step2.is-off .step-n{background:#9a9a9a;}
   .step2 .tel-erro{margin:6px 0 0;}
@@ -419,11 +420,13 @@ function perguntarWhats(){
   $("goImg").src = r.closest(".opt").querySelector("img").src; $("goImg").alt = "Figurinha nº " + r.value; $("goImg").hidden = false;
   $("step2Txt").innerHTML = "Para qual número de WhatsApp podemos enviar a <b>figurinha nº " + r.value + "</b>? Informe com DDD.";
   $("goBox").classList.remove("is-off");
+  requestAnimationFrame(() => { document.body.style.paddingTop = $("goBox").offsetHeight + "px"; });
   $("telIn").disabled = false; $("telOk").disabled = false;
   registrar("escolheu a figurinha", r.value);
 }
 function travarPasso2(){
   $("goBox").classList.add("is-off");
+  document.body.style.paddingTop = "";
   $("telIn").disabled = true; $("telOk").disabled = true; $("goImg").hidden = true;
   $("step2Txt").innerHTML = "Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>? Informe com DDD.";
 }
