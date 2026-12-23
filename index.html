@@ -294,11 +294,19 @@
   .pop-card .go-img{width:96px;height:96px;margin:0 auto 8px;}
   .pop-card .go-img[hidden]{display:none;}
   .pop-card .intro-in{margin:0 0 10px;}
+  .nome-box{align-items:flex-start;padding:max(16px, env(safe-area-inset-top)) 14px 16px;z-index:45;}
+  .nome-box[hidden]{display:none;}
+  .nome-box .go-card{margin-top:8vh;}
+  .nome-ico{font-size:44px;line-height:1;margin:0 0 6px;}
+  .nome-box .intro-in{margin:10px 0 10px;}
+  .hello{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;line-height:1.2;color:#157a48;text-align:center;margin:4px 0 4px;}
+  .hello[hidden]{display:none;}
 </style>
 </head>
 <body>
 
 <div class="wrap">
+  <p class="hello" id="hello" hidden></p>
   <p class="intro-txt">❤️ Todos os dias, disponibilizamos <b>novas figurinhas exclusivas</b> pelo WhatsApp.</p>
   <div class="card free-card" id="gratis">
     <span class="pick-label big-pick">👇 Escolha abaixo <b>uma figurinha grátis</b></span>
@@ -335,6 +343,16 @@
 
   <p class="limit-note foot-limit">⚠️ Limite de <b>1 figurinha grátis por número</b> de WhatsApp.</p>
   <p class="site-footer">CNPJ: 23.599.519/0001-33</p>
+</div>
+
+<div class="go nome-box" id="nomeBox" role="dialog" aria-modal="true" aria-labelledby="nomeTit">
+  <form class="go-card" id="nomeForm" novalidate>
+    <div class="nome-ico">👋</div>
+    <label class="bonus-title" id="nomeTit" for="nomeIn">Olá! Como você gostaria de ser chamado(a)?</label>
+    <input class="intro-in" id="nomeIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Digite seu nome">
+    <p class="tel-erro" id="nomeErro" hidden>Digite seu nome para continuar.</p>
+    <button type="submit" class="go-yes">Continuar</button>
+  </form>
 </div>
 
 <div class="go pop is-off" id="goBox" data-entrada="1" role="dialog" aria-modal="true" aria-labelledby="telTit">
@@ -434,7 +452,7 @@ function perguntarWhats(){
     return;
   }
   $("goImg").src = r.closest(".opt").querySelector("img").src; $("goImg").alt = "Figurinha nº " + r.value; $("goImg").hidden = false;
-  $("step2Txt").innerHTML = "Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
+  $("step2Txt").innerHTML = (nomePessoa ? nomePessoa.split(" ")[0] + ", para" : "Para") + " qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
   $("goBox").classList.remove("is-off"); document.body.style.overflow = "hidden";
   $("telIn").disabled = false; $("telOk").disabled = false; $("popX").hidden = false;
   if (telPessoa) $("telIn").value = telPessoa;
@@ -483,6 +501,22 @@ $("telForm").addEventListener("submit", e => {
   setTimeout(fecharPop, 800);
 });
 
+/* janela de entrada: como a pessoa quer ser chamada */
+(function(){
+  document.body.style.overflow = "hidden";
+  $("nomeIn").addEventListener("input", () => { $("nomeErro").hidden = true; $("nomeIn").classList.remove("erro"); });
+  $("nomeForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const n = $("nomeIn").value.trim().replace(/\s+/g, " ");
+    if (!n) { $("nomeErro").hidden = false; $("nomeIn").classList.add("erro"); $("nomeIn").focus(); return; }
+    nomePessoa = n.split(" ").map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(" ");
+    $("hello").textContent = "Olá, " + nomePessoa + "! 👋";
+    $("hello").hidden = false;
+    $("nomeBox").hidden = true; document.body.style.overflow = "";
+    $("nomeIn").blur();
+    registrar("entrou na página");
+  });
+})();
 </script>
 </body>
 </html>
