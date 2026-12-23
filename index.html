@@ -304,6 +304,9 @@
   .need-wa{background:#1FA463;color:#fff;border-radius:16px;padding:14px 14px;margin:0 0 14px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:clamp(18px,5vw,21px);line-height:1.3;text-align:center;
     box-shadow:0 10px 22px -12px rgba(15,94,56,.8);border:3px solid #fff;}
   .need-wa b{color:#1FA463;background:#fff;padding:0 7px;border-radius:8px;white-space:nowrap;}
+  .ask-btn{margin-top:10px;font-size:20px !important;}
+  .go-no.ask-btn{font-family:'Baloo 2',sans-serif;font-weight:800;color:rgba(32,28,22,0.75);padding:12px;}
+  #askBye[hidden],#askQ[hidden]{display:none;}
 </style>
 </head>
 <body>
@@ -344,6 +347,22 @@
 
   <p class="limit-note foot-limit">⚠️ Limite de <b>1 figurinha grátis por número</b> de WhatsApp.</p>
   <p class="site-footer">CNPJ: 23.599.519/0001-33</p>
+</div>
+
+<div class="go nome-box" id="askBox" role="dialog" aria-modal="true" aria-labelledby="askTit">
+  <div class="go-card">
+    <div id="askQ">
+      <div class="nome-ico">🎁</div>
+      <p class="bonus-title" id="askTit">Gostaria de receber uma figurinha para WhatsApp gratuitamente?</p>
+      <button type="button" class="go-yes ask-btn" id="askSim">A) SIM</button>
+      <button type="button" class="go-no ask-btn" id="askNao">B) NÃO</button>
+    </div>
+    <div id="askBye" hidden>
+      <div class="nome-ico">😊</div>
+      <p class="bonus-title">Tudo bem! Obrigado pela visita.</p>
+      <button type="button" class="go-no ask-btn" id="askVolta">Mudei de ideia, quero uma figurinha</button>
+    </div>
+  </div>
 </div>
 
 <div class="go pop is-off" id="goBox" data-entrada="1" role="dialog" aria-modal="true" aria-labelledby="telTit">
@@ -492,6 +511,14 @@ $("telForm").addEventListener("submit", e => {
   setTimeout(fecharPop, 800);
 });
 
+/* pergunta de entrada: quer receber uma figurinha grátis? */
+(function(){
+  document.body.style.overflow = "hidden";
+  function abrirPagina(){ $("askBox").hidden = true; document.body.style.overflow = ""; }
+  $("askSim").addEventListener("click", () => { registrar("respondeu SIM"); abrirPagina(); });
+  $("askNao").addEventListener("click", () => { registrar("respondeu NÃO"); $("askQ").hidden = true; $("askBye").hidden = false; });
+  $("askVolta").addEventListener("click", () => { registrar("mudou de ideia"); abrirPagina(); });
+})();
 </script>
 </body>
 </html>
