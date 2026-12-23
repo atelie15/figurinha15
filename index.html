@@ -440,7 +440,6 @@ function perguntarWhats(){
   registrar("escolheu a figurinha", r.value);
 }
 function fecharPop(){
-  if (!telPessoa) return;   /* na entrada o número é obrigatório: não fecha */
   escolhidas().forEach(r => r.checked = false); ordem = []; atualizar();
 }
 /* entrada: pede o WhatsApp antes de mostrar as figurinhas */
@@ -460,7 +459,6 @@ $("popX").addEventListener("click", fecharPop);
 $("goBox").addEventListener("click", e => { if (e.target === $("goBox")) fecharPop(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("goBox").classList.contains("is-off")) fecharPop(); });
 
-abrirEntrada();
 
 /* 3) Continuar: confere o número e já abre o nosso WhatsApp */
 $("telForm").addEventListener("submit", e => {
