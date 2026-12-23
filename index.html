@@ -360,26 +360,6 @@
   <p class="site-footer">CNPJ: 23.599.519/0001-33</p>
 </div>
 
-<div class="go nome-box" id="askBox" role="dialog" aria-modal="true" aria-labelledby="askTit">
-  <div class="ask-wrap">
-  <div class="ask-deco ask-top" id="decoTop" aria-hidden="true"></div>
-  <div class="go-card">
-    <div id="askQ">
-      <div class="nome-ico">🎁</div>
-      <p class="bonus-title" id="askTit">Gostaria de receber uma figurinha para WhatsApp gratuitamente?</p>
-      <button type="button" class="go-yes ask-btn" id="askSim">A) SIM</button>
-      <button type="button" class="go-no ask-btn" id="askNao">B) NÃO</button>
-    </div>
-    <div id="askBye" hidden>
-      <div class="nome-ico">😊</div>
-      <p class="bonus-title">Tudo bem! Obrigado pela visita.</p>
-      <button type="button" class="go-no ask-btn" id="askVolta">Mudei de ideia, quero uma figurinha</button>
-    </div>
-  </div>
-  <div class="ask-deco ask-bot" id="decoBot" aria-hidden="true"></div>
-  </div>
-</div>
-
 <div class="go pop is-off" id="goBox" data-entrada="1" role="dialog" aria-modal="true" aria-labelledby="telTit">
   <form class="go-card pop-card" id="telForm" novalidate>
     <button type="button" class="pop-x" id="popX" aria-label="Fechar">✕</button>
@@ -526,18 +506,6 @@ $("telForm").addEventListener("submit", e => {
   setTimeout(fecharPop, 800);
 });
 
-/* pergunta de entrada: quer receber uma figurinha grátis? */
-(function(){
-  /* figurinhas do catálogo em volta da pergunta */
-  const imgs = [...document.querySelectorAll('.opt img')].map(i => i.getAttribute("src"));
-  for (let i = imgs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [imgs[i], imgs[j]] = [imgs[j], imgs[i]]; }
-  imgs.slice(0, 6).forEach((src, k) => { const im = document.createElement("img"); im.src = src; im.alt = ""; (k < 3 ? $("decoTop") : $("decoBot")).appendChild(im); });
-  document.body.style.overflow = "hidden";
-  function abrirPagina(){ $("askBox").hidden = true; document.body.style.overflow = ""; }
-  $("askSim").addEventListener("click", () => { registrar("respondeu SIM"); abrirPagina(); });
-  $("askNao").addEventListener("click", () => { registrar("respondeu NÃO"); $("askQ").hidden = true; $("askBye").hidden = false; });
-  $("askVolta").addEventListener("click", () => { registrar("mudou de ideia"); abrirPagina(); });
-})();
 </script>
 </body>
 </html>
