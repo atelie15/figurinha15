@@ -332,7 +332,7 @@
   <p class="site-footer">CNPJ: 23.599.519/0001-33</p>
 </div>
 
-<div class="go pop is-off" id="goBox" role="dialog" aria-modal="true" aria-labelledby="telTit">
+<div class="go pop is-off" id="goBox" data-entrada="1" role="dialog" aria-modal="true" aria-labelledby="telTit">
   <form class="go-card pop-card" id="telForm" novalidate>
     <button type="button" class="pop-x" id="popX" aria-label="Fechar">✕</button>
     <img class="go-img" id="goImg" alt="" hidden>
@@ -421,10 +421,21 @@ function perguntarWhats(){
   $("goImg").src = r.closest(".opt").querySelector("img").src; $("goImg").alt = "Figurinha nº " + r.value; $("goImg").hidden = false;
   $("step2Txt").innerHTML = "Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
   $("goBox").classList.remove("is-off"); document.body.style.overflow = "hidden";
-  $("telIn").disabled = false; $("telOk").disabled = false;
+  $("telIn").disabled = false; $("telOk").disabled = false; $("popX").hidden = false;
+  if (telPessoa) $("telIn").value = telPessoa;
   registrar("escolheu a figurinha", r.value);
 }
-function fecharPop(){ escolhidas().forEach(r => r.checked = false); ordem = []; atualizar(); }
+function fecharPop(){
+  if (!telPessoa) return;   /* na entrada o número é obrigatório: não fecha */
+  escolhidas().forEach(r => r.checked = false); ordem = []; atualizar();
+}
+/* entrada: pede o WhatsApp antes de mostrar as figurinhas */
+function abrirEntrada(){
+  $("goImg").hidden = true; $("popX").hidden = true;
+  $("step2Txt").innerHTML = "Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
+  $("goBox").classList.remove("is-off"); document.body.style.overflow = "hidden";
+  $("telIn").disabled = false; $("telOk").disabled = false;
+}
 function travarPasso2(){
   $("goBox").classList.add("is-off"); document.body.style.overflow = "";
   $("telIn").disabled = true; $("telOk").disabled = true; $("goImg").hidden = true;
@@ -435,12 +446,20 @@ $("popX").addEventListener("click", fecharPop);
 $("goBox").addEventListener("click", e => { if (e.target === $("goBox")) fecharPop(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("goBox").classList.contains("is-off")) fecharPop(); });
 
+abrirEntrada();
+
 /* 3) Continuar: confere o número e já abre o nosso WhatsApp */
 $("telForm").addEventListener("submit", e => {
   e.preventDefault();
   const dig = $("telIn").value.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
   if (!/^[1-9]{2}9?\d{8}$/.test(dig)) { $("telErro").hidden = false; $("telIn").classList.add("erro"); $("telIn").focus(); return; }
   telPessoa = mascara(dig);
+  if (!escolhidas().length) {
+    /* veio da entrada: registra e libera as figurinhas */
+    registrar("entrou na página");
+    $("telIn").blur(); travarPasso2(); $("telIn").disabled = false;
+    return;
+  }
   const fig = escolhidas().map(r => r.value).join(",");
   registrar("pediu a figurinha", fig);
   if (window.gtag) gtag('event', 'clique_pedir', { value: 0, currency: 'BRL', opcao: fig });
