@@ -422,6 +422,16 @@ function perguntarWhats(){
   if (es.length !== MAX) return;
   sheet.hidden = true;
   const r = es[0];
+  if (telPessoa) {
+    /* já informou o número na entrada: abre o WhatsApp direto */
+    registrar("pediu a figurinha", r.value);
+    if (window.gtag) gtag('event', 'clique_pedir', { value: 0, currency: 'BRL', opcao: r.value });
+    const url = link();
+    const w = window.open(url, "_blank");
+    if (w) { try { w.opener = null; } catch (e) {} } else location.href = url;
+    setTimeout(() => { r.checked = false; ordem = []; }, 1200);
+    return;
+  }
   $("goImg").src = r.closest(".opt").querySelector("img").src; $("goImg").alt = "Figurinha nº " + r.value; $("goImg").hidden = false;
   $("step2Txt").innerHTML = "Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
   $("goBox").classList.remove("is-off"); document.body.style.overflow = "hidden";
@@ -468,8 +478,8 @@ $("telForm").addEventListener("submit", e => {
   registrar("pediu a figurinha", fig);
   if (window.gtag) gtag('event', 'clique_pedir', { value: 0, currency: 'BRL', opcao: fig });
   const url = link();
-  const w = window.open(url, "_blank", "noopener");
-  if (!w) location.href = url;
+  const w = window.open(url, "_blank");
+  if (w) { try { w.opener = null; } catch (e) {} } else location.href = url;
   $("telIn").blur();
   setTimeout(fecharPop, 800);
 });
