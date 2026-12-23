@@ -339,7 +339,7 @@
   <form class="go-card pop-card" id="telForm" novalidate>
     <button type="button" class="pop-x" id="popX" aria-label="Fechar">✕</button>
     <img class="go-img" id="goImg" alt="" hidden>
-    <label class="bonus-title" id="telTit" for="telIn"><span id="step2Txt">😊 Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?</span></label>
+    <label class="bonus-title" id="telTit" for="telIn"><span id="step2Txt">Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?</span></label>
     <p class="ddd-txt">Informe o número com DDD, por favor.</p>
     <input class="intro-in" id="telIn" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="(77) 99999-9999" disabled>
     <p class="tel-erro" id="telErro" hidden>Digite o número com DDD, ex.: (77) 99999-9999</p>
@@ -422,7 +422,7 @@ function perguntarWhats(){
   sheet.hidden = true;
   const r = es[0];
   $("goImg").src = r.closest(".opt").querySelector("img").src; $("goImg").alt = "Figurinha nº " + r.value; $("goImg").hidden = false;
-  $("step2Txt").innerHTML = "😊 Para qual número de WhatsApp podemos enviar a <b>figurinha nº " + r.value + "</b>?";
+  $("step2Txt").innerHTML = "Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
   $("goBox").classList.remove("is-off"); document.body.style.overflow = "hidden";
   $("telIn").disabled = false; $("telOk").disabled = false;
   registrar("escolheu a figurinha", r.value);
@@ -431,7 +431,7 @@ function fecharPop(){ escolhidas().forEach(r => r.checked = false); ordem = []; 
 function travarPasso2(){
   $("goBox").classList.add("is-off"); document.body.style.overflow = "";
   $("telIn").disabled = true; $("telOk").disabled = true; $("goImg").hidden = true;
-  $("step2Txt").innerHTML = "😊 Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
+  $("step2Txt").innerHTML = "Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
 }
 
 $("popX").addEventListener("click", fecharPop);
