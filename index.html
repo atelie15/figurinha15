@@ -318,11 +318,12 @@
   .ask-deco img:nth-child(3){transform:rotate(10deg);animation-delay:1s;}
   @keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -6px}}
   @media (prefers-reduced-motion:reduce){.ask-deco img{animation:none;}}
-  .opt.is-named{grid-column:1/-1;justify-self:center;width:min(100%,280px);background:#fff !important;box-shadow:inset 0 0 0 3px var(--gold) !important;padding:8px !important;}
+  .named-row{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 0 10px;}
+  .opt.is-named{background:#fff !important;box-shadow:inset 0 0 0 3px var(--gold) !important;padding:8px !important;}
   .opt.is-named:has(input:checked){box-shadow:inset 0 0 0 3px var(--whats) !important;}
   .opt.is-named .tag{color:#9a5b0b !important;font-weight:700;font-size:13px !important;}
-  .name-badge{position:absolute;left:50%;top:-14px;transform:translateX(-50%) rotate(-3deg);z-index:2;white-space:nowrap;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;line-height:1;
-    color:#fff;background:var(--pop);padding:7px 14px;border-radius:999px;border:2px solid #fff;box-shadow:0 4px 10px rgba(32,28,22,.25);}
+  .name-badge{position:absolute;left:50%;top:-14px;transform:translateX(-50%) rotate(-3deg);z-index:2;white-space:nowrap;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(12px,3.4vw,17px);line-height:1;
+    color:#fff;background:var(--pop);padding:6px 11px;border-radius:999px;border:2px solid #fff;box-shadow:0 4px 10px rgba(32,28,22,.25);}
   .options{padding-top:12px !important;}
 </style>
 </head>
@@ -335,7 +336,10 @@
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
       <label class="opt"><input type="checkbox" name="fig" value="201"><img src="images/201.webp" alt="Figurinha 201" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 201</span></label>
       -->
-      <label class="opt is-named"><input type="checkbox" name="fig" value="115" data-nome="1"><img src="images/115.webp" alt="Figurinha Feliz Natal com a Sagrada Família e a assinatura Com carinho, seguida do seu nome" loading="lazy" decoding="async"><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Nº 115 · com o seu nome</span></label>
+      <div class="named-row">
+        <label class="opt is-named"><input type="checkbox" name="fig" value="115" data-nome="1"><img src="images/115.webp" alt="Figurinha Feliz Natal com a Sagrada Família e a assinatura Com carinho, seguida do seu nome" loading="lazy" decoding="async"><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Nº 115 · com o seu nome</span></label>
+        <label class="opt is-named"><input type="checkbox" name="fig" value="116" data-nome="1"><img src="images/116.webp" alt="Figurinha Natal é esperança que renasce com a assinatura Com carinho, seguida do seu nome" loading="lazy" decoding="async"><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Nº 116 · com o seu nome</span></label>
+      </div>
       <label class="opt"><input type="checkbox" name="fig" value="052"><img src="images/052.webp" alt="Figurinha menina com Nossa Senhora Aparecida" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 052</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="053"><img src="images/053.webp" alt="Figurinha Um dia de paz" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 053</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="055"><img src="images/055.webp" alt="Figurinha Uma semana abençoada" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 055</span></label>
