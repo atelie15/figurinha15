@@ -432,7 +432,7 @@ function link(){
   const eu = nomePessoa ? ` Meu nome é ${nomePessoa}.` : "";
   const no = telPessoa ? ` no WhatsApp ${telPessoa}` : "";
   let msg = "Olá!" + eu;
-  if (es.length === 1) msg = `Olá!${eu} Quero receber ${es[0].dataset.tipo ? "o " + es[0].dataset.tipo + " grátis" : "a figurinha grátis nº"} ${es[0].value}${es[0].dataset.nome ? (nomeFig ? " com o nome: " + nomeFig + "," : " com o meu nome,") : ""} + 1 figurinha de presente${no}.`;
+  if (es.length === 1) msg = `Olá!${eu} Quero receber ${es[0].dataset.tipo ? "o " + es[0].dataset.tipo + " grátis" : "a figurinha grátis nº"} ${es[0].value}${es[0].dataset.nome ? (nomeFig ? " com o nome: " + nomeFig + "," : " com o meu nome") : ""}${no}.`;
   if (es.length === 2) msg = `Olá!${eu} Quero receber as figurinhas grátis nº ${es[0].value} e nº ${es[1].value}${no}.`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
@@ -489,12 +489,12 @@ function perguntarWhats(){
   { const m = r.closest(".opt").querySelector("img,video"); $("goImg").src = m.poster || m.src; } $("goImg").alt = (r.dataset.tipo ? "Cartão animado " : "Figurinha nº ") + r.value; $("goImg").hidden = false;
   $("step2Txt").innerHTML = r.dataset.nome
     ? (r.dataset.tipo ? "Esse cartão animado vai <b>com nome</b>!" : "Essa figurinha vai <b>com nome</b>!")
-    : "🎁 Digite seu WhatsApp agora e enviaremos <b>2 figurinhas</b> para você, em vez de uma!";
+    : (nomePessoa ? nomePessoa.split(" ")[0] + ", para" : "Para") + " qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
   $("goBox").classList.remove("is-off"); document.body.style.overflow = "hidden";
   $("telIn").disabled = false; $("telOk").disabled = false; $("popX").hidden = false;
   if (telPessoa) $("telIn").value = telPessoa;
   $("nomeFigBox").hidden = !r.dataset.nome; $("nomeFigQ").textContent = r.dataset.tipo ? "Qual nome vai no cartão?" : "Qual nome vai na figurinha?"; $("nomeFigIn").value = ""; $("nomeFigErro").hidden = true; $("nomeFigIn").classList.remove("erro");
-  $("dddTxt").innerHTML = r.dataset.nome ? "🎁 Digite seu WhatsApp agora e enviaremos <b>2 figurinhas</b> para você, em vez de uma! Informe com DDD." : "Informe o número com DDD, por favor.";
+  $("dddTxt").textContent = r.dataset.nome ? "Para qual número de WhatsApp podemos enviar? Informe com DDD." : "Informe o número com DDD, por favor.";
   registrar("escolheu a figurinha", r.value);
 }
 function fecharPop(){
