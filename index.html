@@ -322,7 +322,7 @@
   .cards-row:has(.opt:nth-child(2)) .name-badge{font-size:clamp(10px,3vw,15px);padding:5px 8px;}
   .sec-tit{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;color:#201c16;margin:4px 0 10px;}
   .sec-tit::after{content:"";flex:1;height:2px;background:rgba(32,28,22,.12);border-radius:2px;}
-  .sec-tit.sec-cards{margin-top:14px;}
+  .sec-tit.sec-figs{margin-top:8px;}
   .opt.is-card{background:#fff !important;box-shadow:inset 0 0 0 3px var(--gold) !important;padding:8px !important;}
   .opt.is-card:has(input:checked){box-shadow:inset 0 0 0 3px var(--whats) !important;}
   .opt.is-card video{width:100%;aspect-ratio:4/5;display:block;border-radius:10px;object-fit:cover;background:#7fcd5c;}
@@ -360,7 +360,12 @@
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
       <label class="opt"><input type="checkbox" name="fig" value="201"><img src="images/201.webp" alt="Figurinha 201" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 201</span></label>
       -->
-      <h2 class="sec-tit">🖼️ Figurinhas</h2>
+      <h2 class="sec-tit sec-cards">🎬 Cartões animados gratuitos</h2>
+      <div class="cards-row">
+        <label class="opt is-card"><input type="checkbox" name="fig" value="C002" data-nome="1" data-tipo="cartão animado"><video src="images/C002.mp4" poster="images/C002.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cartão animado Que a paz faça calar as armas, com uma pomba e pessoas de braços erguidos, e a assinatura Com carinho, seguida do seu nome"></video><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Cartão animado C002</span></label>
+        <label class="opt is-card"><input type="checkbox" name="fig" value="C001" data-nome="1" data-tipo="cartão animado"><video src="images/C001.mp4" poster="images/C001.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cartão animado Que 2027 seja de paz! com a assinatura Com carinho, seguida do seu nome"></video><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Cartão animado C001</span></label>
+      </div>
+      <h2 class="sec-tit sec-figs">🖼️ Figurinhas</h2>
       <p class="sec-dica">✍️ As que têm o selo <span class="mini-badge">COM SEU NOME</span> terminam com a assinatura <i>“Com carinho, [seu nome]”</i>. Você escolhe o nome e ela vai personalizada.</p>
       <label class="opt is-named"><input type="checkbox" name="fig" value="124" data-nome="1"><img src="images/124.webp?v=2" alt="Figurinha animada Todo amor é sagrado com a assinatura Com carinho, seguida do seu nome" loading="lazy" decoding="async"><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Nº 124 · com nome</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="123"><img src="images/123.webp" alt="Figurinha Ano passado eu morri, mas esse ano socorro!" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 123</span></label>
@@ -375,11 +380,6 @@
       <label class="opt"><input type="checkbox" name="fig" value="055"><img src="images/055.webp" alt="Figurinha Uma semana abençoada" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 055</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="053"><img src="images/053.webp" alt="Figurinha Um dia de paz" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 053</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="052"><img src="images/052.webp" alt="Figurinha menina com Nossa Senhora Aparecida" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 052</span></label>
-      <h2 class="sec-tit sec-cards">🎬 Cartões animados gratuitos</h2>
-      <div class="cards-row">
-        <label class="opt is-card"><input type="checkbox" name="fig" value="C002" data-nome="1" data-tipo="cartão animado"><video src="images/C002.mp4" poster="images/C002.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cartão animado Que a paz faça calar as armas, com uma pomba e pessoas de braços erguidos, e a assinatura Com carinho, seguida do seu nome"></video><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Cartão animado C002</span></label>
-        <label class="opt is-card"><input type="checkbox" name="fig" value="C001" data-nome="1" data-tipo="cartão animado"><video src="images/C001.mp4" poster="images/C001.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cartão animado Que 2027 seja de paz! com a assinatura Com carinho, seguida do seu nome"></video><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Cartão animado C001</span></label>
-      </div>
     </div>
     <p class="empty">✨ Novas figurinhas em breve!</p>
   </div>
