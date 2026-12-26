@@ -338,6 +338,12 @@
   .named-row:has(.opt:nth-child(3)) .name-badge{font-size:clamp(10px,2.7vw,15px);padding:5px 8px;}
   .named-row:has(.opt:nth-child(3)) .opt.is-named .tag{font-size:12px !important;}
   .options{padding-top:12px !important;}
+  .nome-explica{text-align:left;background:#fff8e6;border:1.5px dashed #e3a92b;border-radius:12px;padding:10px 12px;margin:2px 0 10px;font-size:13.5px;line-height:1.4;color:#3b3226;display:flex;flex-direction:column;gap:4px;}
+  .nome-explica > b{color:#9a5b0b;font-size:14px;}
+  .nome-exemplo{align-self:center;font-family:'Brush Script MT','Segoe Script',cursive;font-size:20px;color:#3d8fd6;padding:2px 0;}
+  .nome-exemplo b{font-weight:700;}
+  .sec-dica{grid-column:1/-1;margin:-6px 0 14px;font-size:13px;color:#5b5246;line-height:1.35;}
+  .sec-dica .mini-badge{display:inline-block;background:#e8553f;color:#fff;font-weight:800;font-size:10px;padding:1px 6px;border-radius:8px;transform:rotate(-3deg);}
   #nomeFigBox[hidden]{display:none;}
   .fig-nome-q{display:block;text-align:left;font-weight:700;font-size:15px;color:#157a48;margin:4px 0 4px;}
   #nomeFigBox .intro-in{margin:0 0 6px;}
@@ -355,6 +361,7 @@
       <label class="opt"><input type="checkbox" name="fig" value="201"><img src="images/201.webp" alt="Figurinha 201" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 201</span></label>
       -->
       <h2 class="sec-tit">🖼️ Figurinhas</h2>
+      <p class="sec-dica">✍️ As que têm o selo <span class="mini-badge">COM SEU NOME</span> terminam com a assinatura <i>“Com carinho, [seu nome]”</i>. Você escolhe o nome e ela vai personalizada.</p>
       <label class="opt is-named"><input type="checkbox" name="fig" value="124" data-nome="1"><img src="images/124.webp?v=2" alt="Figurinha animada Todo amor é sagrado com a assinatura Com carinho, seguida do seu nome" loading="lazy" decoding="async"><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Nº 124 · com nome</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="123"><img src="images/123.webp" alt="Figurinha Ano passado eu morri, mas esse ano socorro!" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 123</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="121"><img src="images/121.webp" alt="Figurinha Que 2027 seja de paz! com uma pomba branca em fundo dourado" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 121</span></label>
@@ -387,6 +394,12 @@
     <img class="go-img" id="goImg" alt="" hidden>
     <label class="bonus-title" id="telTit" for="telIn"><span id="step2Txt">Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?</span></label>
     <div id="nomeFigBox" hidden>
+      <div class="nome-explica" id="nomeExplica">
+        <b>✍️ Como funciona?</b>
+        <span>No final da animação aparece a assinatura <i>“Com carinho,”</i> com o nome que você escrever abaixo.</span>
+        <span class="nome-exemplo">Com carinho, <b id="nomeEx">Cecília</b></span>
+        <span>Assim, quando você mandar para alguém, ela já vai <b>assinada por você</b>.</span>
+      </div>
       <label class="fig-nome-q" id="nomeFigQ" for="nomeFigIn">Qual nome vai na figurinha?</label>
       <input class="intro-in" id="nomeFigIn" type="text" maxlength="30" autocomplete="off" placeholder="Ex.: Cecília">
       <p class="tel-erro" id="nomeFigErro" hidden>Digite o nome que vai na figurinha.</p>
@@ -492,7 +505,7 @@ function perguntarWhats(){
   $("goBox").classList.remove("is-off"); document.body.style.overflow = "hidden";
   $("telIn").disabled = false; $("telOk").disabled = false; $("popX").hidden = false;
   if (telPessoa) $("telIn").value = telPessoa;
-  $("nomeFigBox").hidden = !r.dataset.nome; $("nomeFigQ").textContent = r.dataset.tipo ? "Qual nome vai no cartão?" : "Qual nome vai na figurinha?"; $("nomeFigIn").value = ""; $("nomeFigErro").hidden = true; $("nomeFigIn").classList.remove("erro");
+  $("nomeFigBox").hidden = !r.dataset.nome; $("nomeFigQ").textContent = r.dataset.tipo ? "Qual nome vai no cartão?" : "Qual nome vai na figurinha?"; $("nomeFigIn").value = ""; $("nomeEx").textContent = "Cecília"; $("nomeFigErro").hidden = true; $("nomeFigIn").classList.remove("erro");
   $("dddTxt").textContent = r.dataset.nome ? "Para qual número de WhatsApp podemos enviar? Informe com DDD." : "Informe o número com DDD, por favor.";
   registrar("escolheu a figurinha", r.value);
 }
@@ -544,6 +557,7 @@ $("telForm").addEventListener("submit", e => {
   setTimeout(fecharPop, 800);
 });
 
+$("nomeFigIn").addEventListener("input", () => { $("nomeEx").textContent = $("nomeFigIn").value.trim() || "Cecília"; });
 </script>
 </body>
 </html>
