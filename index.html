@@ -353,7 +353,7 @@
       -->
       <h2 class="sec-tit">🎬 Cartões animados</h2>
       <div class="cards-row">
-        <label class="opt is-card"><input type="checkbox" name="fig" value="001" data-nome="1" data-tipo="cartão animado"><video src="images/C001.mp4" poster="images/C001.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cartão animado Que 2027 seja de paz! com a assinatura Com carinho, seguida do seu nome"></video><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Cartão animado nº 001</span></label>
+        <label class="opt is-card"><input type="checkbox" name="fig" value="C001" data-nome="1" data-tipo="cartão animado"><video src="images/C001.mp4" poster="images/C001.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cartão animado Que 2027 seja de paz! com a assinatura Com carinho, seguida do seu nome"></video><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Cartão animado C001</span></label>
       </div>
       <h2 class="sec-tit sec-figs">🖼️ Figurinhas</h2>
       <label class="opt"><input type="checkbox" name="fig" value="121"><img src="images/121.webp" alt="Figurinha Que 2027 seja de paz! com uma pomba branca em fundo dourado" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 121</span></label>
@@ -426,7 +426,7 @@ function link(){
   const eu = nomePessoa ? ` Meu nome é ${nomePessoa}.` : "";
   const no = telPessoa ? ` no WhatsApp ${telPessoa}` : "";
   let msg = "Olá!" + eu;
-  if (es.length === 1) msg = `Olá!${eu} Quero receber ${es[0].dataset.tipo ? "o " + es[0].dataset.tipo + " grátis" : "a figurinha grátis"} nº ${es[0].value}${es[0].dataset.nome ? (nomeFig ? " com o nome: " + nomeFig + "," : " com o meu nome") : ""}${no}.`;
+  if (es.length === 1) msg = `Olá!${eu} Quero receber ${es[0].dataset.tipo ? "o " + es[0].dataset.tipo + " grátis" : "a figurinha grátis nº"} ${es[0].value}${es[0].dataset.nome ? (nomeFig ? " com o nome: " + nomeFig + "," : " com o meu nome") : ""}${no}.`;
   if (es.length === 2) msg = `Olá!${eu} Quero receber as figurinhas grátis nº ${es[0].value} e nº ${es[1].value}${no}.`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
@@ -480,7 +480,7 @@ function perguntarWhats(){
     setTimeout(() => { r.checked = false; ordem = []; }, 1200);
     return;
   }
-  { const m = r.closest(".opt").querySelector("img,video"); $("goImg").src = m.poster || m.src; } $("goImg").alt = (r.dataset.tipo ? "Cartão animado" : "Figurinha") + " nº " + r.value; $("goImg").hidden = false;
+  { const m = r.closest(".opt").querySelector("img,video"); $("goImg").src = m.poster || m.src; } $("goImg").alt = (r.dataset.tipo ? "Cartão animado " : "Figurinha nº ") + r.value; $("goImg").hidden = false;
   $("step2Txt").innerHTML = r.dataset.nome
     ? (r.dataset.tipo ? "Esse cartão animado vai <b>com nome</b>!" : "Essa figurinha vai <b>com nome</b>!")
     : (nomePessoa ? nomePessoa.split(" ")[0] + ", para" : "Para") + " qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
