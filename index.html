@@ -319,7 +319,9 @@
   @keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -6px}}
   @media (prefers-reduced-motion:reduce){.ask-deco img{animation:none;}}
   .cards-row{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;padding:2px 0 14px;}
-  .cards-tit{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;color:#201c16;margin:0 0 6px;}
+  .sec-tit{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;color:#201c16;margin:4px 0 10px;}
+  .sec-tit::after{content:"";flex:1;height:2px;background:rgba(32,28,22,.12);border-radius:2px;}
+  .sec-tit.sec-figs{margin-top:8px;}
   .opt.is-card{width:min(62vw,240px);background:#fff !important;box-shadow:inset 0 0 0 3px var(--gold) !important;padding:8px !important;}
   .opt.is-card:has(input:checked){box-shadow:inset 0 0 0 3px var(--whats) !important;}
   .opt.is-card video{width:100%;aspect-ratio:4/5;display:block;border-radius:10px;object-fit:cover;background:#7fcd5c;}
@@ -349,10 +351,11 @@
       <!-- Para adicionar uma figurinha PAGA, copie a linha abaixo para fora deste comentário e troque 201 pelo número e pelo nome do arquivo:
       <label class="opt"><input type="checkbox" name="fig" value="201"><img src="images/201.webp" alt="Figurinha 201" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 201</span></label>
       -->
+      <h2 class="sec-tit">🎬 Cartões animados</h2>
       <div class="cards-row">
-        <span class="cards-tit">🎬 Cartão animado com seu nome</span>
         <label class="opt is-card"><input type="checkbox" name="fig" value="001" data-nome="1" data-tipo="cartão animado"><video src="images/C001.mp4" poster="images/C001.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cartão animado Que 2027 seja de paz! com a assinatura Com carinho, seguida do seu nome"></video><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Cartão animado nº 001</span></label>
       </div>
+      <h2 class="sec-tit sec-figs">🖼️ Figurinhas</h2>
       <label class="opt"><input type="checkbox" name="fig" value="121"><img src="images/121.webp" alt="Figurinha Que 2027 seja de paz! com uma pomba branca em fundo dourado" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 121</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="120"><img src="images/120.webp" alt="Figurinha Que 2027 seja de paz! com uma pomba branca" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 120</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="119"><img src="images/119.webp" alt="Figurinha Termina um ano, Inácio outra vez" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 119</span></label>
