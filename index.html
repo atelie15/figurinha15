@@ -318,11 +318,12 @@
   .ask-deco img:nth-child(3){transform:rotate(10deg);animation-delay:1s;}
   @keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -6px}}
   @media (prefers-reduced-motion:reduce){.ask-deco img{animation:none;}}
-  .cards-row{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;padding:2px 0 14px;}
+  .cards-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:500px;justify-self:center;gap:12px;padding:12px 0 14px;}
+  .cards-row:has(.opt:nth-child(2)) .name-badge{font-size:clamp(10px,3vw,15px);padding:5px 8px;}
   .sec-tit{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;color:#201c16;margin:4px 0 10px;}
   .sec-tit::after{content:"";flex:1;height:2px;background:rgba(32,28,22,.12);border-radius:2px;}
   .sec-tit.sec-figs{margin-top:8px;}
-  .opt.is-card{width:min(62vw,240px);background:#fff !important;box-shadow:inset 0 0 0 3px var(--gold) !important;padding:8px !important;}
+  .opt.is-card{background:#fff !important;box-shadow:inset 0 0 0 3px var(--gold) !important;padding:8px !important;}
   .opt.is-card:has(input:checked){box-shadow:inset 0 0 0 3px var(--whats) !important;}
   .opt.is-card video{width:100%;aspect-ratio:4/5;display:block;border-radius:10px;object-fit:cover;background:#7fcd5c;}
   .opt.is-card .tag{color:#9a5b0b !important;font-weight:700;font-size:13px !important;}
@@ -353,6 +354,7 @@
       -->
       <h2 class="sec-tit">🎬 Cartões animados</h2>
       <div class="cards-row">
+        <label class="opt is-card"><input type="checkbox" name="fig" value="C002" data-nome="1" data-tipo="cartão animado"><video src="images/C002.mp4" poster="images/C002.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cartão animado Que a paz faça calar as armas, com uma pomba e pessoas de braços erguidos, e a assinatura Com carinho, seguida do seu nome"></video><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Cartão animado C002</span></label>
         <label class="opt is-card"><input type="checkbox" name="fig" value="C001" data-nome="1" data-tipo="cartão animado"><video src="images/C001.mp4" poster="images/C001.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cartão animado Que 2027 seja de paz! com a assinatura Com carinho, seguida do seu nome"></video><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Cartão animado C001</span></label>
       </div>
       <h2 class="sec-tit sec-figs">🖼️ Figurinhas</h2>
