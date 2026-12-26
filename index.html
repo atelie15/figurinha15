@@ -394,12 +394,6 @@
     <img class="go-img" id="goImg" alt="" hidden>
     <label class="bonus-title" id="telTit" for="telIn"><span id="step2Txt">Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?</span></label>
     <div id="nomeFigBox" hidden>
-      <div class="nome-explica" id="nomeExplica">
-        <b>✍️ Como funciona?</b>
-        <span>No final da animação aparece a assinatura <i>“Com carinho,”</i> com o nome que você escrever abaixo.</span>
-        <span class="nome-exemplo">Com carinho, <b id="nomeEx">Cecília</b></span>
-        <span>Assim, quando você mandar para alguém, ela já vai <b>assinada por você</b>.</span>
-      </div>
       <label class="fig-nome-q" id="nomeFigQ" for="nomeFigIn">Qual nome vai na figurinha?</label>
       <input class="intro-in" id="nomeFigIn" type="text" maxlength="30" autocomplete="off" placeholder="Ex.: Cecília">
       <p class="tel-erro" id="nomeFigErro" hidden>Digite o nome que vai na figurinha.</p>
@@ -505,7 +499,7 @@ function perguntarWhats(){
   $("goBox").classList.remove("is-off"); document.body.style.overflow = "hidden";
   $("telIn").disabled = false; $("telOk").disabled = false; $("popX").hidden = false;
   if (telPessoa) $("telIn").value = telPessoa;
-  $("nomeFigBox").hidden = !r.dataset.nome; $("nomeFigQ").textContent = r.dataset.tipo ? "Qual nome vai no cartão?" : "Qual nome vai na figurinha?"; $("nomeFigIn").value = ""; $("nomeEx").textContent = "Cecília"; $("nomeFigErro").hidden = true; $("nomeFigIn").classList.remove("erro");
+  $("nomeFigBox").hidden = !r.dataset.nome; $("nomeFigQ").textContent = r.dataset.tipo ? "Qual nome vai no cartão?" : "Qual nome vai na figurinha?"; $("nomeFigIn").value = ""; $("nomeFigErro").hidden = true; $("nomeFigIn").classList.remove("erro");
   $("dddTxt").textContent = r.dataset.nome ? "Para qual número de WhatsApp podemos enviar? Informe com DDD." : "Informe o número com DDD, por favor.";
   registrar("escolheu a figurinha", r.value);
 }
@@ -557,7 +551,6 @@ $("telForm").addEventListener("submit", e => {
   setTimeout(fecharPop, 800);
 });
 
-$("nomeFigIn").addEventListener("input", () => { $("nomeEx").textContent = $("nomeFigIn").value.trim() || "Cecília"; });
 </script>
 </body>
 </html>
