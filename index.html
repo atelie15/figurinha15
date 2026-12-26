@@ -344,6 +344,10 @@
   .nome-exemplo b{font-weight:700;}
   .sec-dica{grid-column:1/-1;margin:-6px 0 14px;font-size:13px;color:#5b5246;line-height:1.35;}
   .sec-dica .mini-badge{display:inline-block;background:#e8553f;color:#fff;font-weight:800;font-size:10px;padding:1px 6px;border-radius:8px;transform:rotate(-3deg);}
+  .nome-opc{display:flex;gap:8px;margin:2px 0 10px;}
+  .nome-opc-b{flex:1;font:inherit;font-weight:700;font-size:15px;padding:9px 6px;border-radius:12px;border:2px solid #d9d2c6;background:#fff;color:#5b5246;cursor:pointer;}
+  .nome-opc-b.is-on{border-color:#1f9d55;background:#e9f8ef;color:#157a48;}
+  #comNomeArea[hidden]{display:none;}
   #nomeFigBox[hidden]{display:none;}
   .fig-nome-q{display:block;text-align:left;font-weight:700;font-size:15px;color:#157a48;margin:4px 0 4px;}
   #nomeFigBox .intro-in{margin:0 0 6px;}
@@ -361,7 +365,7 @@
       <label class="opt"><input type="checkbox" name="fig" value="201"><img src="images/201.webp" alt="Figurinha 201" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 201</span></label>
       -->
       <h2 class="sec-tit">🖼️ Figurinhas</h2>
-      <p class="sec-dica">✍️ As que têm o selo <span class="mini-badge">COM SEU NOME</span> terminam com a assinatura <i>“Com carinho, [seu nome]”</i>. Você escolhe o nome e ela vai personalizada.</p>
+      <p class="sec-dica">✍️ As que têm o selo <span class="mini-badge">COM SEU NOME</span> terminam com a assinatura <i>“Com carinho, [seu nome]”</i>. Você escolhe o nome, ou pode pedir <b>sem nome</b> também.</p>
       <label class="opt is-named"><input type="checkbox" name="fig" value="124" data-nome="1"><img src="images/124.webp?v=2" alt="Figurinha animada Todo amor é sagrado com a assinatura Com carinho, seguida do seu nome" loading="lazy" decoding="async"><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Nº 124 · com nome</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="123"><img src="images/123.webp" alt="Figurinha Ano passado eu morri, mas esse ano socorro!" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 123</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="121"><img src="images/121.webp" alt="Figurinha Que 2027 seja de paz! com uma pomba branca em fundo dourado" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 121</span></label>
@@ -394,6 +398,11 @@
     <img class="go-img" id="goImg" alt="" hidden>
     <label class="bonus-title" id="telTit" for="telIn"><span id="step2Txt">Para qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?</span></label>
     <div id="nomeFigBox" hidden>
+      <div class="nome-opc" role="radiogroup" aria-label="Com ou sem nome">
+        <button type="button" class="nome-opc-b is-on" id="opcCom" role="radio" aria-checked="true">✍️ Com nome</button>
+        <button type="button" class="nome-opc-b" id="opcSem" role="radio" aria-checked="false">Sem nome</button>
+      </div>
+      <div id="comNomeArea">
       <div class="nome-explica" id="nomeExplica">
         <b>✍️ Como funciona?</b>
         <span>No final da animação aparece a assinatura <i>“Com carinho,”</i> com o nome que você escrever abaixo.</span>
@@ -403,6 +412,7 @@
       <label class="fig-nome-q" id="nomeFigQ" for="nomeFigIn">Qual nome vai na figurinha?</label>
       <input class="intro-in" id="nomeFigIn" type="text" maxlength="30" autocomplete="off" placeholder="Ex.: Cecília">
       <p class="tel-erro" id="nomeFigErro" hidden>Digite o nome que vai na figurinha.</p>
+      </div>
     </div>
     <p class="ddd-txt" id="dddTxt">Informe o número com DDD, por favor.</p>
     <input class="intro-in" id="telIn" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="(77) 99999-9999" disabled>
@@ -429,6 +439,7 @@ const $ = id => document.getElementById(id);
 let nomePessoa = "";
 let telPessoa = "";
 let nomeFig = "";
+let semNome = false;
 function registrar(etapa, figurinha){
   if (!PLANILHA_URL) return;
   const dados = JSON.stringify({ nome: nomeFig || nomePessoa, telefone: telPessoa, figurinha: figurinha || "", etapa: etapa });
@@ -444,7 +455,7 @@ function link(){
   const eu = nomePessoa ? ` Meu nome é ${nomePessoa}.` : "";
   const no = telPessoa ? ` no WhatsApp ${telPessoa}` : "";
   let msg = "Olá!" + eu;
-  if (es.length === 1) msg = `Olá!${eu} Quero receber ${es[0].dataset.tipo ? "o " + es[0].dataset.tipo + " grátis" : "a figurinha grátis nº"} ${es[0].value}${es[0].dataset.nome ? (nomeFig ? " com o nome: " + nomeFig + "," : " com o meu nome") : ""}${no}.`;
+  if (es.length === 1) msg = `Olá!${eu} Quero receber ${es[0].dataset.tipo ? "o " + es[0].dataset.tipo + " grátis" : "a figurinha grátis nº"} ${es[0].value}${es[0].dataset.nome ? (semNome ? " sem nome," : nomeFig ? " com o nome: " + nomeFig + "," : " com o meu nome") : ""}${no}.`;
   if (es.length === 2) msg = `Olá!${eu} Quero receber as figurinhas grátis nº ${es[0].value} e nº ${es[1].value}${no}.`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
@@ -465,6 +476,15 @@ function mascara(d){
   if (d.length <= 10) return "(" + d.slice(0,2) + ") " + d.slice(2,6) + "-" + d.slice(6);
   return "(" + d.slice(0,2) + ") " + d.slice(2,7) + "-" + d.slice(7);
 }
+function escolherNome(sem) {
+  semNome = sem;
+  $("opcCom").classList.toggle("is-on", !sem); $("opcCom").setAttribute("aria-checked", String(!sem));
+  $("opcSem").classList.toggle("is-on", sem); $("opcSem").setAttribute("aria-checked", String(sem));
+  $("comNomeArea").hidden = sem;
+  $("nomeFigErro").hidden = true; $("nomeFigIn").classList.remove("erro");
+}
+$("opcCom").addEventListener("click", () => escolherNome(false));
+$("opcSem").addEventListener("click", () => escolherNome(true));
 $("nomeFigIn").addEventListener("input", () => { $("nomeFigErro").hidden = true; $("nomeFigIn").classList.remove("erro"); });
 $("telIn").addEventListener("input", () => {
   $("telIn").value = mascara($("telIn").value.replace(/\D/g, ""));
@@ -500,12 +520,12 @@ function perguntarWhats(){
   }
   { const m = r.closest(".opt").querySelector("img,video"); $("goImg").src = m.poster || m.src; } $("goImg").alt = (r.dataset.tipo ? "Cartão animado " : "Figurinha nº ") + r.value; $("goImg").hidden = false;
   $("step2Txt").innerHTML = r.dataset.nome
-    ? (r.dataset.tipo ? "Esse cartão animado vai <b>com nome</b>!" : "Essa figurinha vai <b>com nome</b>!")
+    ? (r.dataset.tipo ? "Esse cartão animado pode ir <b>com nome</b>!" : "Essa figurinha pode ir <b>com nome</b>!")
     : (nomePessoa ? nomePessoa.split(" ")[0] + ", para" : "Para") + " qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
   $("goBox").classList.remove("is-off"); document.body.style.overflow = "hidden";
   $("telIn").disabled = false; $("telOk").disabled = false; $("popX").hidden = false;
   if (telPessoa) $("telIn").value = telPessoa;
-  $("nomeFigBox").hidden = !r.dataset.nome; $("nomeFigQ").textContent = r.dataset.tipo ? "Qual nome vai no cartão?" : "Qual nome vai na figurinha?"; $("nomeFigIn").value = ""; $("nomeEx").textContent = "Cecília"; $("nomeFigErro").hidden = true; $("nomeFigIn").classList.remove("erro");
+  $("nomeFigBox").hidden = !r.dataset.nome; $("nomeFigQ").textContent = r.dataset.tipo ? "Qual nome vai no cartão?" : "Qual nome vai na figurinha?"; escolherNome(false); $("nomeFigIn").value = ""; $("nomeEx").textContent = "Cecília"; $("nomeFigErro").hidden = true; $("nomeFigIn").classList.remove("erro");
   $("dddTxt").textContent = r.dataset.nome ? "Para qual número de WhatsApp podemos enviar? Informe com DDD." : "Informe o número com DDD, por favor.";
   registrar("escolheu a figurinha", r.value);
 }
@@ -533,7 +553,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("goBox"
 /* 3) Continuar: confere o número e já abre o nosso WhatsApp */
 $("telForm").addEventListener("submit", e => {
   e.preventDefault();
-  if (!$("nomeFigBox").hidden) {
+  if (!$("nomeFigBox").hidden && !semNome) {
     const nf = $("nomeFigIn").value.trim().replace(/\s+/g, " ");
     if (!nf) { $("nomeFigErro").hidden = false; $("nomeFigIn").classList.add("erro"); $("nomeFigIn").focus(); return; }
     nomeFig = nf;
