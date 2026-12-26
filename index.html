@@ -333,6 +333,8 @@
   .opt.is-named .tag{color:#9a5b0b !important;font-weight:700;font-size:13px !important;}
   .name-badge{position:absolute;left:50%;top:-14px;transform:translateX(-50%) rotate(-3deg);z-index:2;white-space:nowrap;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(12px,3.4vw,17px);line-height:1;
     color:#fff;background:var(--pop);padding:6px 11px;border-radius:999px;border:2px solid #fff;box-shadow:0 4px 10px rgba(32,28,22,.25);}
+  .opt.is-named:not(.named-row .opt) .name-badge{font-size:clamp(9px,2.6vw,13px);padding:3px 7px;top:-11px;}
+  .opt.is-named:not(.named-row .opt) .tag{font-size:10.5px !important;white-space:nowrap;letter-spacing:-.2px;}
   .named-row:has(.opt:nth-child(3)) .name-badge{font-size:clamp(10px,2.7vw,15px);padding:5px 8px;}
   .named-row:has(.opt:nth-child(3)) .opt.is-named .tag{font-size:12px !important;}
   .options{padding-top:12px !important;}
@@ -353,7 +355,7 @@
       <label class="opt"><input type="checkbox" name="fig" value="201"><img src="images/201.webp" alt="Figurinha 201" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 201</span></label>
       -->
       <h2 class="sec-tit">🖼️ Figurinhas</h2>
-      <label class="opt"><input type="checkbox" name="fig" value="124"><img src="images/124.webp" alt="Figurinha animada Todo amor é sagrado" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 124</span></label>
+      <label class="opt is-named"><input type="checkbox" name="fig" value="124" data-nome="1"><img src="images/124.webp?v=2" alt="Figurinha animada Todo amor é sagrado com a assinatura Com carinho, seguida do seu nome" loading="lazy" decoding="async"><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Nº 124 · com nome</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="123"><img src="images/123.webp" alt="Figurinha Ano passado eu morri, mas esse ano socorro!" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 123</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="121"><img src="images/121.webp" alt="Figurinha Que 2027 seja de paz! com uma pomba branca em fundo dourado" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 121</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="119"><img src="images/119.webp" alt="Figurinha Termina um ano, Inácio outra vez" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 119</span></label>
