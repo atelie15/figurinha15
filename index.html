@@ -326,6 +326,8 @@
   .sec-tit.sec-cards{margin-top:14px;}
   .opt.is-card{background:#fff !important;box-shadow:inset 0 0 0 3px var(--gold) !important;padding:8px !important;}
   .opt.is-card:has(input:checked){box-shadow:inset 0 0 0 3px var(--whats) !important;}
+  .cards-row.solo{grid-template-columns:minmax(0,300px);justify-content:center;max-width:none;}
+  .opt.is-card img{width:100%;aspect-ratio:4/5;display:block;border-radius:10px;object-fit:cover;}
   .opt.is-card video{width:100%;aspect-ratio:4/5;display:block;border-radius:10px;object-fit:cover;background:#7fcd5c;}
   .opt.is-card .tag{color:#9a5b0b !important;font-weight:700;font-size:13px !important;}
   .named-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit, minmax(0, 1fr));justify-content:center;gap:12px;padding:6px 0 10px;}
@@ -375,6 +377,10 @@
       <label class="opt"><input type="checkbox" name="fig" value="055"><img src="images/055.webp" alt="Figurinha Uma semana abençoada" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 055</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="053"><img src="images/053.webp" alt="Figurinha Um dia de paz" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 053</span></label>
       <label class="opt"><input type="checkbox" name="fig" value="052"><img src="images/052.webp" alt="Figurinha menina com Nossa Senhora Aparecida" loading="lazy" decoding="async"><span class="ok">✓</span><span class="tag">Nº 052</span></label>
+      <h2 class="sec-tit sec-cards">🎆 Card de Ano-Novo gratuito</h2>
+      <div class="cards-row solo">
+        <label class="opt is-card"><input type="checkbox" name="fig" value="C003" data-nome="1" data-tipo="card de Ano-Novo"><img src="images/C003.webp" alt="Card de Ano-Novo: Que em 2027 o amor nos ensine a viver de mãos dadas, com pessoas de mãos dadas em roda e a assinatura Com carinho, seguida do seu nome" loading="lazy" decoding="async"><span class="name-badge">COM SEU NOME</span><span class="ok">✓</span><span class="tag">Card de Ano-Novo C003</span></label>
+      </div>
     </div>
     <p class="empty">✨ Novas figurinhas em breve!</p>
   </div>
@@ -487,14 +493,14 @@ function perguntarWhats(){
     setTimeout(() => { r.checked = false; ordem = []; }, 1200);
     return;
   }
-  { const m = r.closest(".opt").querySelector("img,video"); $("goImg").src = m.poster || m.src; } $("goImg").alt = (r.dataset.tipo ? "Cartão animado " : "Figurinha nº ") + r.value; $("goImg").hidden = false;
+  { const m = r.closest(".opt").querySelector("img,video"); $("goImg").src = m.poster || m.src; } $("goImg").alt = (r.dataset.tipo ? r.dataset.tipo + " " : "Figurinha nº ") + r.value; $("goImg").hidden = false;
   $("step2Txt").innerHTML = r.dataset.nome
-    ? (r.dataset.tipo ? "Esse cartão animado vai <b>com nome</b>!" : "Essa figurinha vai <b>com nome</b>!")
+    ? (r.dataset.tipo ? "Esse " + r.dataset.tipo + " vai <b>com nome</b>!" : "Essa figurinha vai <b>com nome</b>!")
     : (nomePessoa ? nomePessoa.split(" ")[0] + ", para" : "Para") + " qual número de WhatsApp podemos enviar sua <b>figurinha gratuita</b>?";
   $("goBox").classList.remove("is-off"); document.body.style.overflow = "hidden";
   $("telIn").disabled = false; $("telOk").disabled = false; $("popX").hidden = false;
   if (telPessoa) $("telIn").value = telPessoa;
-  $("nomeFigBox").hidden = !r.dataset.nome; $("nomeFigQ").textContent = r.dataset.tipo ? "Qual nome vai no cartão?" : "Qual nome vai na figurinha?"; $("nomeFigIn").value = ""; $("nomeFigErro").hidden = true; $("nomeFigIn").classList.remove("erro");
+  $("nomeFigBox").hidden = !r.dataset.nome; $("nomeFigQ").textContent = r.dataset.tipo ? "Qual nome vai no " + (r.dataset.tipo.startsWith("card") ? "card" : "cartão") + "?" : "Qual nome vai na figurinha?"; $("nomeFigIn").value = ""; $("nomeFigErro").hidden = true; $("nomeFigIn").classList.remove("erro");
   $("dddTxt").textContent = r.dataset.nome ? "Para qual número de WhatsApp podemos enviar? Informe com DDD." : "Informe o número com DDD, por favor.";
   registrar("escolheu a figurinha", r.value);
 }
