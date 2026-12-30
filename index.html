@@ -356,21 +356,11 @@
   #nomeFigBox .intro-in{margin:0 0 6px;}
   #nomeFigBox .tel-erro{margin:0 0 6px;}
   .pop-card .ddd-txt{text-align:left;margin:6px 0 6px !important;}
-  .rolo{overflow:hidden;margin:0 -12px 12px;padding:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
-  .rolo-trilho{display:flex;gap:12px;width:max-content;animation:rolar var(--dur,40s) linear infinite;}
-  .rolo:hover .rolo-trilho,.rolo:focus-within .rolo-trilho{animation-play-state:paused;}
-  .rolo-item{flex:none;width:92px;height:92px;padding:0;border:0;background:none;cursor:pointer;border-radius:16px;}
-  .rolo-item img{width:100%;height:100%;object-fit:contain;display:block;border-radius:12px;filter:drop-shadow(0 4px 6px rgba(32,28,22,.22));}
-  .rolo-item.card4x5{width:74px;}
-  .rolo-item.card4x5 img{object-fit:cover;border-radius:10px;}
-  @keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion: reduce){.rolo{overflow-x:auto;}.rolo-trilho{animation:none;}}
 </style>
 </head>
 <body>
 
 <div class="wrap">
-  <div class="rolo" id="rolo" aria-label="Figurinhas do catálogo"><div class="rolo-trilho" id="roloTrilho"></div></div>
   <div class="card free-card" id="gratis">
     <span class="pick-label big-pick">👇 Escolha sua imagem e receba <b>grátis no Zap</b></span>
     <div class="options" role="group" aria-label="Figurinhas gratuitas">
@@ -569,25 +559,6 @@ $("telForm").addEventListener("submit", e => {
   setTimeout(fecharPop, 800);
 });
 
-</script>
-<script>
-(function () {
-  const tr = document.getElementById("roloTrilho"); if (!tr) return;
-  const opts = [...document.querySelectorAll('#gratis .opt')];
-  const mk = (o, dup) => {
-    const m = o.querySelector("img,video"); if (!m) return null;
-    const b = document.createElement("button"); b.type = "button"; b.className = "rolo-item" + (o.classList.contains("is-card") ? " card4x5" : "");
-    const inp = o.querySelector("input");
-    b.setAttribute("aria-label", "Ver " + (inp.dataset.tipo ? inp.dataset.tipo + " " : "figurinha nº ") + inp.value);
-    if (dup) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
-    const i = document.createElement("img"); i.src = m.poster || m.getAttribute("src"); i.alt = ""; i.loading = "lazy"; i.decoding = "async";
-    b.appendChild(i);
-    b.addEventListener("click", () => { o.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => { if (!inp.checked) o.click(); }, 450); });
-    return b;
-  };
-  [false, true].forEach(d => opts.forEach(o => { const b = mk(o, d); if (b) tr.appendChild(b); }));
-  tr.style.setProperty("--dur", Math.max(20, opts.length * 3) + "s");
-})();
 </script>
 </body>
 </html>
